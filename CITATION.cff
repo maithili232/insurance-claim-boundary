@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use this benchmark, please cite it.
+title: "Insurance Claim Boundary"
+authors:
+  - name: maithili232
+version: "1.0.0"
+date-released: 2026-12-17
+url: "https://github.com/maithili232/insurance-claim-boundary"
+license: MIT
+repository-code: "https://github.com/maithili232/insurance-claim-boundary"

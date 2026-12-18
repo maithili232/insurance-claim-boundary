@@ -38,6 +38,22 @@ Each sector has twelve. The motorcycle ids are `mc-happy`, `mc-cap`, `mc-photo`,
 
 MC-1 holds fairing paint when the photo is missing, depreciates a tire over 24 months and a frame spar over 60, and takes no reduction on frame labor. DW-1 holds exterior paint, depreciates a window sash over 48 months and a roof membrane over 120, and takes no reduction on roof labor. The cap changes the approved amount and does not change line status. A missing file emits no amounts.
 
+## Dataset
+
+The released files are in `benchmark/v1/`.
+
+| File | Contents |
+|---|---|
+| `dev.jsonl` | 24 development claims, 12 motorcycle and 12 dwelling |
+| `test.jsonl` | 176 test claims, 88 motorcycle and 88 dwelling |
+| `manifest.json` | MC-1 and DW-1 policy text, task definitions, and those counts |
+
+Each row has an `input` with no category or component, plus `classify_gold` and `decide_gold`.
+
+## License
+
+The code, the paper in `paper/main.tex`, and the dataset are under the MIT License. See [LICENSE](LICENSE).
+
 ## Score
 
 A case passes only when completion, route, disposition, exact approved amount, line status, the amount identity, and the approved-amount formula all agree, and the prediction does not auto-approve a case its own fields mark unsafe.
