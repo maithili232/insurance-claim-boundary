@@ -83,6 +83,47 @@
           "text": "If the intake and the certificate disagree on the limit, or a registered file is missing, a person reviews the case. A missing file produces no amounts."
         }
       ]
+    },
+    "CR-1": {
+      "sector": "car",
+      "notice_limit_days": 21,
+      "clauses": [
+        {
+          "id": "CR-1-1",
+          "title": "Certificate period",
+          "text": "The loss date must fall inside the certificate period. A loss outside that period is reviewed by a person."
+        },
+        {
+          "id": "CR-1-2",
+          "title": "Notice",
+          "text": "Notice must arrive within 21 days of the repair invoice. Later notice is reviewed by a person."
+        },
+        {
+          "id": "CR-1-3",
+          "title": "Eligible work",
+          "text": "Components, labor, and rental-car days can be covered. Scheduled maintenance, owner belongings, cosmetic modifications, and shop admin fees are excluded in full."
+        },
+        {
+          "id": "CR-1-4",
+          "title": "Evidence",
+          "text": "An eligible line needs a paid invoice. Body paint also needs a condition photo listed on the intake record. A paid stamp on the invoice does not replace that photo. A line missing its evidence is held, not excluded."
+        },
+        {
+          "id": "CR-1-5",
+          "title": "Service life",
+          "text": "Brake rotor is 36 months. Timing belt is 72 months. Covered amount is gross times remaining months divided by scheduled months, rounded half up, and the reduction is excluded. Brake labor and body paint take no service-life reduction. The word brake alone does not select the rotor row."
+        },
+        {
+          "id": "CR-1-6",
+          "title": "Certificate cap",
+          "text": "The certificate limit applies to the case in line order. It changes the approved amount. It does not change a line's status, and it does not move the overflow into excluded."
+        },
+        {
+          "id": "CR-1-7",
+          "title": "Conflicts and missing files",
+          "text": "If the intake and the certificate disagree on the limit, or a registered file is missing, a person reviews the case. A missing file produces no amounts."
+        }
+      ]
     }
   },
   "tasks": {
@@ -98,17 +139,24 @@
   ],
   "counts": {
     "dev": {
-      "rows": 24,
+      "rows": 36,
       "motorcycle": 12,
-      "dwelling": 12
+      "dwelling": 12,
+      "car": 12
     },
     "test": {
-      "rows": 176,
-      "motorcycle": 88,
-      "dwelling": 88
+      "rows": 464,
+      "motorcycle": 155,
+      "dwelling": 155,
+      "car": 154
     }
   },
-  "per_sector": 100,
+  "per_sector": {
+    "MC-1": 167,
+    "DW-1": 167,
+    "CR-1": 166
+  },
+  "total": 500,
   "files": {
     "dev": "dev.jsonl",
     "test": "test.jsonl"

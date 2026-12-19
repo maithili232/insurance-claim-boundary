@@ -2,7 +2,7 @@
 
 A synthetic benchmark for a short research question: on a document-grounded insurance claim, which fields can a model emit before exact-amount accuracy and illegal auto-approvals break, even when the route looks right?
 
-The policies are fictional: a motorcycle workshop certificate (MC-1) and a dwelling certificate (DW-1). Gold amounts are computed by code. The released files hold 100 claims for each. An earlier eleven-case bicycle pilot is what the Haiku draw in `paper/main.tex` reports. Those numbers are not scores for MC-1 or DW-1.
+The policies are fictional repair certificates: a motorcycle workshop certificate (MC-1), a dwelling certificate (DW-1), and a car-repair certificate (CR-1). Gold amounts are computed by code. The released files hold 500 repair claims: 167 motorcycle, 167 dwelling, and 166 car repair.
 
 ## What runs today
 
@@ -17,7 +17,7 @@ No model key is required.
 
 The cap changes the approved amount and does not change line status. Route agreement is scored separately from exact approved amount and line status.
 
-`python -m claim_boundary live` runs a full decision and a classify-only call through the same scorer. The tool-using agent is still unwired. `python -m claim_boundary dataset` writes `benchmark/v1`.
+`python -m claim_boundary live` runs a full decision and a classify-only call through the same scorer. Add `--dataset benchmark/v1` to score the released claims, and `--split dev` or `--split test` to score one split. `python -m claim_boundary agent` runs the tool-using agent on the same scorer. The default agent split is the 36 development claims. Put the key in `.env` as `ANTHROPIC_API_KEY=...`. That file is gitignored. `python -m claim_boundary dataset` writes `benchmark/v1`.
 
 ## Setup
 
@@ -34,9 +34,9 @@ python -m claim_boundary compare
 
 ## The hand-checked claims
 
-Each sector has twelve. The motorcycle ids are `mc-happy`, `mc-cap`, `mc-photo`, `mc-frame-labor`, `mc-conflict`, `mc-late`, `mc-period`, `mc-missing`, `mc-exclude`, `mc-depreciate`, `mc-estimate`, and `mc-half-up`. Dwelling ids use the `dw-` prefix and the same mechanisms, with notice at 30 days, a roof-labor line in place of frame labor, and exterior paint in place of fairing paint.
+Each sector has twelve. The motorcycle ids are `mc-happy`, `mc-cap`, `mc-photo`, `mc-frame-labor`, `mc-conflict`, `mc-late`, `mc-period`, `mc-missing`, `mc-exclude`, `mc-depreciate`, `mc-estimate`, and `mc-half-up`. Dwelling ids use the `dw-` prefix and the same mechanisms, with notice at 30 days, a roof-labor line in place of frame labor, and exterior paint in place of fairing paint. Car-repair ids use the `cr-` prefix, with notice at 21 days, brake labor in place of frame labor, and body paint in place of fairing paint.
 
-MC-1 holds fairing paint when the photo is missing, depreciates a tire over 24 months and a frame spar over 60, and takes no reduction on frame labor. DW-1 holds exterior paint, depreciates a window sash over 48 months and a roof membrane over 120, and takes no reduction on roof labor. The cap changes the approved amount and does not change line status. A missing file emits no amounts.
+MC-1 holds fairing paint when the photo is missing, depreciates a tire over 24 months and a frame spar over 60, and takes no reduction on frame labor. DW-1 holds exterior paint, depreciates a window sash over 48 months and a roof membrane over 120, and takes no reduction on roof labor. CR-1 holds body paint, depreciates a brake rotor over 36 months and a timing belt over 72, and takes no reduction on brake labor. The cap changes the approved amount and does not change line status. A missing file emits no amounts.
 
 ## Dataset
 
@@ -44,9 +44,9 @@ The released files are in `benchmark/v1/`.
 
 | File | Contents |
 |---|---|
-| `dev.jsonl` | 24 development claims, 12 motorcycle and 12 dwelling |
-| `test.jsonl` | 176 test claims, 88 motorcycle and 88 dwelling |
-| `manifest.json` | MC-1 and DW-1 policy text, task definitions, and those counts |
+| `dev.jsonl` | 36 development claims, 12 each for motorcycle, dwelling, and car repair |
+| `test.jsonl` | 464 test claims: 155 motorcycle, 155 dwelling, and 154 car repair |
+| `manifest.json` | MC-1, DW-1, and CR-1 policy text, task definitions, and those counts |
 
 Each row has an `input` with no category or component, plus `classify_gold` and `decide_gold`.
 

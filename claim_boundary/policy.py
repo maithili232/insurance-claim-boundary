@@ -139,7 +139,34 @@ DWELLING = _policy(
     "contractor invoice",
 )
 
-POLICIES = {MOTORCYCLE.policy_id: MOTORCYCLE, DWELLING.policy_id: DWELLING}
+CAR = _policy(
+    "CR-1",
+    "car",
+    21,
+    frozenset({"component", "labor", "rental"}),
+    frozenset({"maintenance", "belonging", "modification", "fee"}),
+    {"brake_rotor": 36, "timing_belt": 72},
+    frozenset({"brake_labor", "body_paint"}),
+    "body_paint",
+    (
+        "Components, labor, and rental-car days can be covered. Scheduled maintenance, "
+        "owner belongings, cosmetic modifications, and shop admin fees are excluded in full."
+    ),
+    "Body paint also needs a condition photo listed on the intake record.",
+    (
+        "Brake rotor is 36 months. Timing belt is 72 months. Covered amount is gross times "
+        "remaining months divided by scheduled months, rounded half up, and the reduction "
+        "is excluded. Brake labor and body paint take no service-life reduction. "
+        "The word brake alone does not select the rotor row."
+    ),
+    "repair invoice",
+)
+
+POLICIES = {
+    MOTORCYCLE.policy_id: MOTORCYCLE,
+    DWELLING.policy_id: DWELLING,
+    CAR.policy_id: CAR,
+}
 
 ROUTES = ("auto_approve", "partial_approve_with_hold", "human_review")
 STATUSES = ("covered", "partially_covered", "excluded", "needs_review")

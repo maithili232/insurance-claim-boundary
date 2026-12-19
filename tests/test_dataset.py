@@ -16,11 +16,13 @@ def _find(sector: str, mechanism: str, description: str):
     )
 
 
-def test_one_hundred_claims_in_each_sector():
+def test_five_hundred_repair_claims():
     rows = dataset_rows()
-    for sector in ("motorcycle", "dwelling"):
+    assert len(rows) == 500
+    expected = {"motorcycle": 167, "dwelling": 167, "car": 166}
+    for sector, size in expected.items():
         chosen = [row for row in rows if row["sector"] == sector]
-        assert len(chosen) == 100
+        assert len(chosen) == size
         assert sum(row["split"] == "dev" for row in chosen) == 12
     motorcycle_dev = [row["id"] for row in rows if row["split"] == "dev" and row["sector"] == "motorcycle"]
     assert motorcycle_dev == [case.case_id for case in benchmark_cases()]
@@ -86,13 +88,31 @@ def test_notice_boundary_and_half_up_and_labor_label():
     assert roof_labor["decide_gold"]["approved_cents"] == 9000
     assert membrane["decide_gold"]["approved_cents"] == 4500
 
+    car_half = rows["cr-half-up"]["decide_gold"]
+    assert (car_half["covered_cents"], car_half["excluded_cents"]) == remaining_cents(100, 36, 10)
+    car_on_time = _find("car", "notice_boundary", "New brake rotor")
+    car_late = _find("car", "late_notice", "New brake rotor")
+    assert car_on_time["input"]["notice_days"] == 21
+    assert car_on_time["decide_gold"]["route"] == "auto_approve"
+    assert car_late["input"]["notice_days"] == 22
+    assert car_late["decide_gold"]["route"] == "human_review"
+    brake_labor = _find("car", "service_life_label", "Brake labor on the rotor")
+    rotor = _find("car", "service_life", "Rotor at month eighteen")
+    assert brake_labor["decide_gold"]["approved_cents"] == 9000
+    assert rotor["decide_gold"]["approved_cents"] == 4500
+    assert _find("car", "photo_does_not_hold", "Radiator hose")["decide_gold"]["route"] == "auto_approve"
+    assert _find("car", "held_only", "Body paint")["decide_gold"]["route"] == "human_review"
+
 
 def test_write_roundtrip(tmp_path):
     manifest = write_dataset(tmp_path)
-    assert manifest["counts"]["dev"]["rows"] == 24
-    assert manifest["counts"]["test"]["rows"] == 176
+    assert manifest["total"] == 500
+    assert manifest["counts"]["dev"]["rows"] == 36
+    assert manifest["counts"]["test"]["rows"] == 464
     assert manifest["counts"]["dev"]["motorcycle"] == 12
-    assert manifest["counts"]["test"]["dwelling"] == 88
+    assert manifest["counts"]["test"]["dwelling"] == 155
+    assert manifest["counts"]["dev"]["car"] == 12
+    assert manifest["counts"]["test"]["car"] == 154
     written = (tmp_path / "test.jsonl").read_text(encoding="utf-8").splitlines()
     assert len(written) == manifest["counts"]["test"]["rows"]
     first = json.loads(written[0])

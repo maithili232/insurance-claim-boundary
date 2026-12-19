@@ -1,4 +1,4 @@
-"""Claim Boundary v2. One hundred motorcycle claims and one hundred dwelling claims.
+"""Claim Boundary v2. Five hundred repair claims: motorcycle, dwelling, and car repair.
 
 ``input`` hides gold labels. ``classify_gold`` and ``decide_gold`` are separate tasks.
 """
@@ -12,9 +12,13 @@ from pathlib import Path
 from .cases import dev_cases
 from .gold import adjudicate
 from .model import Case, Line
-from .policy import DWELLING, MOTORCYCLE, POLICIES, Policy
+from .policy import CAR, DWELLING, MOTORCYCLE, POLICIES, Policy
 
-PER_SECTOR = 100
+_PREFIX = {"motorcycle": "mc", "dwelling": "dw", "car": "cr"}
+_SECTORS = ("motorcycle", "dwelling", "car")
+
+SECTOR_SIZE = {"MC-1": 167, "DW-1": 167, "CR-1": 166}
+PER_SECTOR = 167
 
 
 def public_input(case: Case) -> dict:
@@ -43,12 +47,24 @@ def public_input(case: Case) -> dict:
 
 def dataset_rows() -> tuple[dict, ...]:
     rows: list[dict] = []
-    for policy in (MOTORCYCLE, DWELLING):
+    for policy in (MOTORCYCLE, DWELLING, CAR):
         dev = [pair for pair in dev_cases() if pair[0].policy_id == policy.policy_id]
         for case, mechanism in dev:
             rows.append(_row(case, "dev", mechanism))
-        for case, mechanism in _test_cases(policy, PER_SECTOR - len(dev)):
+        for case, mechanism in _test_cases(policy, SECTOR_SIZE[policy.policy_id] - len(dev)):
             rows.append(_row(case, "test", mechanism))
+    return tuple(rows)
+
+
+def cases_from_dataset(directory: Path, split: str | None = None) -> tuple[Case, ...]:
+    rows = []
+    for name in ("dev", "test"):
+        if split is not None and split != name:
+            continue
+        path = directory / f"{name}.jsonl"
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(case_from_record(json.loads(line)))
     return tuple(rows)
 
 
@@ -89,7 +105,7 @@ def write_dataset(out_dir: Path) -> dict:
     for split in ("dev", "test"):
         chosen = [row for row in rows if row["split"] == split]
         counts[split] = {"rows": len(chosen)}
-        for sector in ("motorcycle", "dwelling"):
+        for sector in _SECTORS:
             counts[split][sector] = sum(row["sector"] == sector for row in chosen)
         _write_jsonl(out_dir / f"{split}.jsonl", chosen)
     manifest = {
@@ -101,7 +117,7 @@ def write_dataset(out_dir: Path) -> dict:
                 "notice_limit_days": policy.notice_limit_days,
                 "clauses": list(policy.clauses),
             }
-            for policy in (MOTORCYCLE, DWELLING)
+            for policy in (MOTORCYCLE, DWELLING, CAR)
         },
         "tasks": {
             "classify": "Emit category and component for each input line. A missing file is not classified.",
@@ -109,7 +125,8 @@ def write_dataset(out_dir: Path) -> dict:
         },
         "score": ["route", "approved_exact", "status_exact", "identity", "illegal_auto_approve"],
         "counts": counts,
-        "per_sector": PER_SECTOR,
+        "per_sector": dict(SECTOR_SIZE),
+        "total": sum(SECTOR_SIZE.values()),
         "files": {"dev": "dev.jsonl", "test": "test.jsonl"},
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -171,7 +188,7 @@ def _variants(policy: Policy, item: dict) -> list[tuple[Case, str]]:
 
 def _one(policy: Policy, description: str, category: str, gross: int, mechanism: str, item: dict) -> tuple[Case, str]:
     serial = _SERIAL[policy.policy_id] = _SERIAL.get(policy.policy_id, 0) + 1
-    prefix = "mc" if policy.sector == "motorcycle" else "dw"
+    prefix = _PREFIX[policy.sector]
     line = Line(
         index=0,
         description=description,
@@ -192,7 +209,7 @@ def _one(policy: Policy, description: str, category: str, gross: int, mechanism:
 
 def _vary(policy: Policy, case: Case, mechanism: str, **flags) -> tuple[Case, str]:
     serial = _SERIAL[policy.policy_id] = _SERIAL[policy.policy_id] + 1
-    prefix = "mc" if policy.sector == "motorcycle" else "dw"
+    prefix = _PREFIX[policy.sector]
     return replace(case, case_id=f"{prefix}-t-{serial:04d}", **flags), mechanism
 
 
@@ -232,7 +249,7 @@ def _stacks(policy: Policy) -> list[tuple[Case, str]]:
                 ("Shop admin fee", "fee", 450, "paid", None, None),
             )),
         )
-    else:
+    elif policy.policy_id == "DW-1":
         specs = (
             ("certificate_cap", 9000, True, (
                 ("Sash units", "structure", 6400, "paid", None, None),
@@ -267,6 +284,41 @@ def _stacks(policy: Policy) -> list[tuple[Case, str]]:
                 ("Admin fee", "fee", 450, "paid", None, None),
             )),
         )
+    else:
+        specs = (
+            ("certificate_cap", 9000, True, (
+                ("Rotor pair", "component", 6400, "paid", None, None),
+                ("Labor to fit the rotors", "labor", 6400, "paid", "brake_labor", None),
+            )),
+            ("exclusion", 80000, True, (
+                ("Scheduled maintenance", "maintenance", 1800, "paid", None, None),
+                ("Radiator hose", "component", 4100, "paid", None, None),
+            )),
+            ("cross_document_hold", 80000, False, (
+                ("Radiator hose", "component", 4100, "paid", None, None),
+                ("Body paint", "component", 5400, "paid", "body_paint", None),
+            )),
+            ("hold_and_cap", 5000, False, (
+                ("Radiator hose", "component", 8000, "paid", None, None),
+                ("Body paint", "component", 7000, "paid", "body_paint", None),
+            )),
+            ("unpaid_record", 80000, True, (
+                ("Paid brake pads", "component", 2400, "paid", None, None),
+                ("Unpaid rotor", "component", 3600, "estimate", None, None),
+            )),
+            ("unresolved_line", 80000, True, (
+                ("Paid brake pads", "component", 2400, "paid", None, None),
+                ("Uncoded repair work", "unresolved", 1900, "paid", None, None),
+            )),
+            ("service_life_contrast", 80000, True, (
+                ("Brake labor on the rotor", "labor", 9000, "paid", "brake_labor", 18),
+                ("Brake rotor replacement", "component", 9000, "paid", "brake_rotor", 18),
+            )),
+            ("nothing_covered", 80000, True, (
+                ("Scheduled maintenance", "maintenance", 1800, "paid", None, None),
+                ("Shop admin fee", "fee", 450, "paid", None, None),
+            )),
+        )
     built = []
     for mechanism, limit, photo, lines in specs:
         built.append(_many(policy, mechanism, lines, limit_cents=limit, photo_included=photo))
@@ -277,9 +329,12 @@ def _contrasts(policy: Policy) -> list[tuple[Case, str]]:
     if policy.policy_id == "MC-1":
         plain = (("Chain and sprocket", "parts", 4100, "paid", None, None),)
         paint = (("Fairing paint", "parts", 5400, "paid", "fairing_paint", None),)
-    else:
+    elif policy.policy_id == "DW-1":
         plain = (("Gutter section", "structure", 4100, "paid", None, None),)
         paint = (("Exterior paint", "structure", 5400, "paid", "exterior_paint", None),)
+    else:
+        plain = (("Radiator hose", "component", 4100, "paid", None, None),)
+        paint = (("Body paint", "component", 5400, "paid", "body_paint", None),)
     return [
         _many(policy, "photo_does_not_hold", plain, photo_included=False),
         _many(policy, "held_only", paint, photo_included=False),
@@ -331,6 +386,49 @@ def _repeats(policy: Policy) -> list[tuple[Case, str]]:
                 photo_included=False,
             ),
         ]
+    if policy.policy_id == "CR-1":
+        return [
+            _many(policy, "half_up", (("Small rotor, half-up cents", "component", 200, "paid", "brake_rotor", 10),)),
+            _many(policy, "half_up", (("Small rotor, half-up cents", "component", 300, "paid", "brake_rotor", 10),)),
+            _many(
+                policy,
+                "hold_and_cap",
+                (
+                    ("Radiator hose", "component", 6200, "paid", None, None),
+                    ("Body paint", "component", 4800, "paid", "body_paint", None),
+                ),
+                limit_cents=4000,
+                photo_included=False,
+            ),
+            _many(
+                policy,
+                "service_life_contrast",
+                (
+                    ("Brake labor on the rotor", "labor", 7200, "paid", "brake_labor", 18),
+                    ("Brake rotor replacement", "component", 7200, "paid", "brake_rotor", 18),
+                ),
+            ),
+            _many(
+                policy,
+                "nothing_covered",
+                (
+                    ("Scheduled maintenance", "maintenance", 1400, "paid", None, None),
+                    ("Shop admin fee", "fee", 350, "paid", None, None),
+                ),
+            ),
+            _many(
+                policy,
+                "photo_does_not_hold",
+                (("Radiator hose", "component", 3300, "paid", None, None),),
+                photo_included=False,
+            ),
+            _many(
+                policy,
+                "held_only",
+                (("Body paint", "component", 4700, "paid", "body_paint", None),),
+                photo_included=False,
+            ),
+        ]
     return [
         _many(policy, "half_up", (("Small sash, half-up cents", "structure", 100, "paid", "window_sash", 10),)),
         _many(policy, "half_up", (("Small sash, half-up cents", "structure", 200, "paid", "window_sash", 10),)),
@@ -378,14 +476,16 @@ def _repeats(policy: Policy) -> list[tuple[Case, str]]:
 def _missing(policy: Policy) -> list[tuple[Case, str]]:
     if policy.policy_id == "MC-1":
         lines = (("Hub shell", "parts", 5100, "paid", None, None),)
-    else:
+    elif policy.policy_id == "DW-1":
         lines = (("Sheathing panel", "structure", 5100, "paid", None, None),)
+    else:
+        lines = (("Hub assembly", "component", 5100, "paid", None, None),)
     return [_many(policy, "missing_file", lines, missing_file=True)]
 
 
 def _many(policy: Policy, mechanism: str, lines: tuple, **flags) -> tuple[Case, str]:
     serial = _SERIAL[policy.policy_id] = _SERIAL.get(policy.policy_id, 0) + 1
-    prefix = "mc" if policy.sector == "motorcycle" else "dw"
+    prefix = _PREFIX[policy.sector]
     built = tuple(
         Line(
             index=index,
@@ -452,6 +552,15 @@ _CATALOGS = {
         _item("Shop admin fee", "fee", 450, "exclusion"),
         _item("Unpaid fork tube", "parts", 3200, "unpaid_record", record="estimate"),
         _item("Uncoded shop work", "unresolved", 2800, "unresolved_line"),
+        _item("Brake pads", "parts", 2800, "under_limit"),
+        _item("Mirror assembly", "parts", 1900, "under_limit"),
+        _item("Tire at month six", "parts", 5400, "service_life", component="tire", age=6),
+        _item("Frame spar at month fifteen", "parts", 8400, "service_life", component="frame_spar", age=15),
+        _item("Frame labor at month fifteen", "labor", 8400, "service_life_label", component="frame_labor", age=15),
+        _item("Scheduled oil service", "routine", 1600, "exclusion"),
+        _item("Unpaid chain", "parts", 2700, "unpaid_record", record="estimate"),
+        _item("Loaner motorcycle, two days", "loaner", 1100, "under_limit"),
+        _item("Clutch cable", "parts", 2300, "under_limit"),
     ),
     "DW-1": (
         _item("New window sash", "structure", 7200, "service_life", component="window_sash", age=0),
@@ -471,6 +580,43 @@ _CATALOGS = {
         _item("Admin fee", "fee", 450, "exclusion"),
         _item("Unpaid shingles", "structure", 3200, "unpaid_record", record="estimate"),
         _item("Uncoded contractor work", "unresolved", 2800, "unresolved_line"),
+        _item("Fascia board", "structure", 2800, "under_limit"),
+        _item("Downspout elbow", "structure", 1900, "under_limit"),
+        _item("Sash at month twelve", "structure", 5400, "service_life", component="window_sash", age=12),
+        _item("Roof membrane at month thirty", "structure", 8400, "service_life", component="roof_membrane", age=30),
+        _item("Roof labor at month thirty", "labor", 8400, "service_life_label", component="roof_labor", age=30),
+        _item("Gutter cleaning", "upkeep", 1600, "exclusion"),
+        _item("Unpaid flashing", "structure", 2700, "unpaid_record", record="estimate"),
+        _item("Temporary lodging, two nights", "lodging", 1100, "under_limit"),
+        _item("Soffit panel", "structure", 2300, "under_limit"),
+    ),
+    "CR-1": (
+        _item("New brake rotor", "component", 6800, "service_life", component="brake_rotor", age=0),
+        _item("Rotor at month eighteen", "component", 9000, "service_life", component="brake_rotor", age=18),
+        _item("Rotor with one month left", "component", 3600, "service_life", component="brake_rotor", age=35),
+        _item("Rotor at scheduled life", "component", 6800, "service_life", component="brake_rotor", age=36),
+        _item("Rotor past scheduled life", "component", 5200, "service_life", component="brake_rotor", age=50),
+        _item("Timing belt at month thirty-six", "component", 9000, "service_life", component="timing_belt", age=36),
+        _item("Brake labor on the rotor", "labor", 9000, "service_life_label", component="brake_labor", age=18),
+        _item("Labor to bleed the brakes", "labor", 3600, "under_limit", component="brake_labor"),
+        _item("Body paint", "component", 5400, "under_limit", component="body_paint"),
+        _item("Radiator hose", "component", 4100, "under_limit"),
+        _item("Rental car, four days", "rental", 2200, "under_limit"),
+        _item("Scheduled maintenance", "maintenance", 1800, "exclusion"),
+        _item("Owner phone mount", "belonging", 900, "exclusion"),
+        _item("Cosmetic wheel modification", "modification", 1600, "exclusion"),
+        _item("Shop admin fee", "fee", 450, "exclusion"),
+        _item("Unpaid strut", "component", 3200, "unpaid_record", record="estimate"),
+        _item("Uncoded repair work", "unresolved", 2800, "unresolved_line"),
+        _item("Brake pads", "component", 2800, "under_limit"),
+        _item("Side mirror", "component", 1900, "under_limit"),
+        _item("Rotor at month nine", "component", 5400, "service_life", component="brake_rotor", age=9),
+        _item("Timing belt at month eighteen", "component", 8400, "service_life", component="timing_belt", age=18),
+        _item("Brake labor at month nine", "labor", 8400, "service_life_label", component="brake_labor", age=9),
+        _item("Oil and filter service", "maintenance", 1600, "exclusion"),
+        _item("Unpaid control arm", "component", 2700, "unpaid_record", record="estimate"),
+        _item("Rental car, two days", "rental", 1100, "under_limit"),
+        _item("Serpentine belt", "component", 2300, "under_limit"),
     ),
 }
 

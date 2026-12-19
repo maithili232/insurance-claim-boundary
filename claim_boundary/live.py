@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Protocol
 
 from .arms import repair
@@ -19,6 +20,22 @@ from .policy import POLICIES, ROUTES, STATUSES, Policy
 from .score import Score, score_case
 
 DEFAULT_MODEL = "claude-haiku-4-5"
+
+
+def load_env(path: Path | None = None) -> None:
+    """Read KEY=value lines from the repo .env. A variable already set in the environment wins."""
+    env_path = path or Path(__file__).resolve().parents[1] / ".env"
+    if not env_path.is_file():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        name = name.strip()
+        value = value.strip().strip('"').strip("'")
+        if name and name not in os.environ:
+            os.environ[name] = value
 
 def decision_rule(policy: Policy) -> str:
     schedule = ", ".join(f"{name} {months} months" for name, months in policy.schedule_months.items())
@@ -233,9 +250,10 @@ class AnthropicClient:
     def __init__(self, model: str = DEFAULT_MODEL, *, api_key: str | None = None, attempts: int = 2) -> None:
         self.model = model
         self.attempts = attempts
+        load_env()
         key = api_key or os.environ.get("ANTHROPIC_API_KEY")
         if not key:
-            raise RuntimeError("ANTHROPIC_API_KEY is not set")
+            raise RuntimeError("ANTHROPIC_API_KEY is not set. Put it in .env as ANTHROPIC_API_KEY=...")
         try:
             import anthropic
         except ModuleNotFoundError as exc:
@@ -264,6 +282,32 @@ class AnthropicClient:
                     raise RuntimeError(f"{self.model} failed: {exc}") from exc
                 continue
             return _json_object(message)
+        raise RuntimeError(f"{self.model} failed: {last_error}")
+
+    def tool_turn(self, *, system: str, messages: list[dict], tools: list[dict]) -> list[dict]:
+        request: dict[str, Any] = {
+            "model": self.model,
+            "max_tokens": 4096,
+            "system": system,
+            "messages": messages,
+            "tools": tools,
+        }
+        if "haiku" not in self.model.lower():
+            request["thinking"] = {"type": "disabled"}
+        last_error: Exception | None = None
+        for attempt in range(1, self.attempts + 1):
+            try:
+                message = self._client.messages.create(**request)
+            except Exception as exc:
+                last_error = exc
+                status = getattr(exc, "status_code", None)
+                if attempt == self.attempts or status not in {408, 409, 429, 500, 529}:
+                    raise RuntimeError(f"{self.model} failed: {exc}") from exc
+                continue
+            stop_reason = getattr(message, "stop_reason", None)
+            if stop_reason in {"refusal", "max_tokens", "model_context_window_exceeded"}:
+                raise RuntimeError(f"{self.model} stopped with {stop_reason}")
+            return [_block_dict(block) for block in getattr(message, "content", ())]
         raise RuntimeError(f"{self.model} failed: {last_error}")
 
 
@@ -298,6 +342,7 @@ def _relabel(case: Case, payload: dict) -> Case:
         )
     return Case(
         case_id=case.case_id,
+        policy_id=case.policy_id,
         lines=tuple(lines),
         limit_cents=case.limit_cents,
         in_period=case.in_period,
@@ -399,6 +444,21 @@ def _unreadable(case: Case, message: str) -> Prediction:
         error=f"unreadable: {message}",
         readable=False,
     )
+
+
+def _block_dict(block: Any) -> dict:
+    kind = getattr(block, "type", "")
+    if kind == "text":
+        return {"type": "text", "text": getattr(block, "text", "")}
+    if kind == "tool_use":
+        payload = getattr(block, "input", {})
+        return {
+            "type": "tool_use",
+            "id": getattr(block, "id", ""),
+            "name": getattr(block, "name", ""),
+            "input": payload if isinstance(payload, dict) else {},
+        }
+    return {"type": kind}
 
 
 def _json_object(message: Any) -> dict:

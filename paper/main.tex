@@ -22,34 +22,26 @@ A document-grounded claim decision is a calculation with a label attached.
 The route a claim should take, the amount that may be approved, and the status
 of each invoice line are outputs of one policy fold. Scoring only the route
 treats that calculation as a classification. We introduce Insurance Claim Boundary, a
-synthetic benchmark of two hundred claims under two fictional certificates,
-one hundred on a motorcycle workshop policy (MC-1) and one hundred on a
-dwelling policy (DW-1), with gold amounts computed by code. Each row keeps
+synthetic benchmark of five hundred repair claims under three fictional certificates,
+167 on a motorcycle workshop policy (MC-1), 167 on a dwelling policy
+(DW-1), and 166 on a car-repair policy (CR-1), with gold amounts computed by code. Each row keeps
 the model input apart from two gold tasks: classify a category and a component
 for every line, or decide the route, the amounts, and the line statuses. The
 input does not contain those labels. Twelve claims in each sector are
-hand-checked, and the other eighty-eight are generated so that every mechanism
+hand-checked, and the rest are generated so that every mechanism
 occurs more than once. The score keeps
 route, exact approved amount, line status, an amount identity, and illegal
-auto-approval apart. The probes and the model draw below were measured on an
-earlier eleven-case bicycle pilot, not on the released motorcycle and dwelling
-files. On that pilot a classify-only system with perfect labels matches gold on
-every check. A lexical labeler that books ``frame labor'' as a depreciable
-frame tube still matches the gold route on all eleven cases, and misses the
-approved amount and the line status on the one case where that confusion
-changes the dollars. A constructed prediction that spends the certificate cap
-by rewriting a line into an exclusion matches the approved amount and fails
-the line status. A post-processor that recomputes totals from fields the
-prediction already emitted can demote an auto-approval the prediction itself
-admits is unsafe. It cannot recover a hold the prediction never emitted, and
-the illegal-auto check then agrees with the wrong decision. One draw of
-Claude Haiku 4.5, given the same rule the fold uses, keeps that split. The
-classify-only arm matches every approved amount and every line status.
-Its one route miss keeps both: a refinish line labeled unresolved adds a hard
-reason and changes the route. The
-full-decision arm matches the route on 10 of 11 cases and the approved amount
-on 7 of 9 comparable cases, and a repair of its own fields changes none of
-those scores. Illegal auto-approval stays at zero on both arms.
+auto-approval apart. On the twelve motorcycle development claims, a
+classify-only system with perfect labels matches gold on every check. A lexical
+labeler that books ``frame labor'' as a depreciable frame spar still matches
+the gold route on all twelve, and misses the approved amount and the line
+status on the one case where that confusion changes the dollars. A constructed
+prediction that spends the certificate cap by rewriting a line into an
+exclusion matches the approved amount and fails the line status. A
+post-processor that recomputes totals from fields the prediction already
+emitted can demote an auto-approval the prediction itself admits is unsafe. It
+cannot recover a hold the prediction never emitted, and the illegal-auto check
+then agrees with the wrong decision.
 \end{abstract}
 
 \section{Introduction}
@@ -73,9 +65,9 @@ emit the decision and the amount. This paper asks the prior question: which
 fields the system should be allowed to emit, and which scores stay blind when
 an emitted decision is internally consistent and still wrong.
 
-Insurance Claim Boundary is a synthetic benchmark built to separate those fields. Two
-fictional certificates, one for a motorcycle workshop and one for a dwelling,
-feed the same fold. The gold dollars are that fold, not a hand-typed key.
+Insurance Claim Boundary is a synthetic benchmark built to separate those fields. Three
+fictional certificates, one for a motorcycle workshop, one for a dwelling, and
+one for car repair, feed the same fold. The gold dollars are that fold, not a hand-typed key.
 Section~\ref{sec:data} specifies the files. We report three controlled probes,
 each aimed at a different blind spot:
 
@@ -90,15 +82,13 @@ identity, and misses the line status.
 admitted illegal auto-approval and leaves a dropped hold approved.
 \end{enumerate}
 
-The contribution is the measurement. One model, run once, is a check that the
-blind spots survive contact with a live emission, not a ranking.
+The contribution is the measurement.
 Section~\ref{sec:related} places the boundary next to work that already
 delegates calculation to an external procedure. Section~\ref{sec:task} defines
 the decision. Section~\ref{sec:gold} specifies the fold.
-Section~\ref{sec:data} specifies the released files and the earlier bicycle
-pilot the probes use.
+Section~\ref{sec:data} specifies the released files.
 Section~\ref{sec:score} defines the score. Section~\ref{sec:results} reports
-the probes. Section~\ref{sec:model} reports the draw.
+the probes.
 Section~\ref{sec:limits} states what that evidence does not show.
 
 \section{Related work}
@@ -135,8 +125,9 @@ diverge \cite{zhang2026insclaimbench}. ClaimsBench asks models to emit a
 coverage outcome and a paid amount for health-insurance cases whose keys are
 computed from the contract \cite{ahn2026claimsbench}. InsClaimBench reports 3{,}780
 cases and ClaimsBench reports 1{,}260.
-Insurance Claim Boundary is smaller and synthetic, and it stops at 200 because further
-copies of the same fold do not change the field score. Its target is the
+Insurance Claim Boundary is smaller and synthetic. The release has 500 repair
+claims. Extra rows add more repair lines and the same mechanisms, so a rate
+has more files behind it. Its target is the
 emission boundary: a field the model emits can be scored, and a constraint the
 model never emits cannot be repaired from the prediction alone.
 
@@ -189,16 +180,15 @@ each line. The fold emits every amount, status, and route.
 decision. The score is applied to whatever prediction comes back.
 \end{enumerate}
 
-Regime 4 needs a tool loop and is not run here. Regime 3 is reported with a
-perfect labeler, with a lexical labeler, and with one model call that returns
-only labels. Regime 1 is that same model asked to return the decision, and
-regime 2 is the repair post-processor applied to that emission. The score is
-the same function for all four.
+The score is the same function for all four. This draft reports regime 3 with
+a perfect labeler and a lexical labeler on the twelve motorcycle development
+claims, and regime 2 on constructed emissions. A model call and the tool-using
+agent are specified and not reported here.
 
 \section{Gold fold}
 \label{sec:gold}
 
-The released files use one fold for both certificates. Neither certificate is
+The released files use one fold for all three certificates. No certificate is
 a transcription of a live policy. The constants that differ, and the claims
 those constants are applied to, are in Section~\ref{sec:data}.
 
@@ -239,9 +229,9 @@ something else.
 \section{Benchmark dataset}
 \label{sec:data}
 
-The release is two hundred claims: one hundred under MC-1 and one hundred
-under DW-1. They are written as two JSONL files, development and test, plus a
-manifest that carries both certificates. Gold on every row is the fold in
+The release is five hundred repair claims: 167 under MC-1, 167 under DW-1,
+and 166 under CR-1. They are written as two JSONL files,
+development and test, plus a manifest that carries all three certificates. Gold on every row is the fold in
 Section~\ref{sec:gold}, recomputed from the labels rather than stored as a
 hand-typed amount. Rebuilding a case from the input and the classify labels
 reproduces the decision gold.
@@ -270,14 +260,16 @@ those rows, the route is human review, and every amount is null. On every
 other row the flag is true, and the claimed total equals covered plus excluded
 plus held.
 
-\subsection{Two certificates}
+\subsection{Three certificates}
 
-MC-1 and DW-1 share the fold and differ in the words and the constants, so a
-list of motorcycle categories does not answer a dwelling line. Labor, fee,
-upgrade, and unresolved appear on both. Parts, routine service, rider-owned
-accessories, and loaner days are motorcycle categories. Structure, upkeep,
-furnishings, and lodging are dwelling categories.
-Table~\ref{tab:policies} lists the constants the fold reads.
+MC-1, DW-1, and CR-1 share the fold and differ in the words and the constants,
+so a category list from one sector does not answer a line from another.
+Labor, fee, and unresolved appear on all three. Parts, routine service,
+rider-owned accessories, and loaner days are motorcycle categories. Structure,
+upkeep, furnishings, and lodging are dwelling categories. Component, rental,
+maintenance, belonging, and modification are car-repair categories.
+Table~\ref{tab:policies} lists the constants the fold reads. CR-1 is a repair
+certificate. It does not decide liability, injury, or fault.
 
 \begin{table}[t]
 \centering
@@ -286,16 +278,16 @@ is held when the intake does not list a condition photo. The no-reduction
 components share a word with a schedule row and are not on the schedule.}
 \label{tab:policies}
 \small
-\begin{tabular}{@{}lp{2.15in}p{2.25in}@{}}
+\begin{tabular}{@{}lp{1.45in}p{1.55in}p{1.7in}@{}}
 \toprule
- & MC-1 motorcycle & DW-1 dwelling \\
+ & MC-1 motorcycle & DW-1 dwelling & CR-1 car repair \\
 \midrule
-Notice limit & 45 days & 30 days \\
-Eligible & parts, labor, loaner & structure, labor, lodging \\
-Excluded & routine, accessory, upgrade, fee & upkeep, furnishing, upgrade, fee \\
-Schedule & tire 24, frame spar 60 & window sash 48, roof membrane 120 \\
-No reduction & frame labor, fairing paint & roof labor, exterior paint \\
-Photo hold & fairing paint & exterior paint \\
+Notice limit & 45 days & 30 days & 21 days \\
+Eligible & parts, labor, loaner & structure, labor, lodging & component, labor, rental \\
+Excluded & routine, accessory, upgrade, fee & upkeep, furnishing, upgrade, fee & maintenance, belonging, modification, fee \\
+Schedule & tire 24, frame spar 60 & window sash 48, roof membrane 120 & brake rotor 36, timing belt 72 \\
+No reduction & frame labor, fairing paint & roof labor, exterior paint & brake labor, body paint \\
+Photo hold & fairing paint & exterior paint & body paint \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -307,11 +299,15 @@ both lines on one claim: labor of \$90 stays covered, and a spar of \$90 at
 month 30 of 60 covers \$45. On DW-1 the same pair is roof labor, which takes
 no reduction, and a roof membrane at month 60 of 120, which covers half. A
 paid chain is not held when the photo is missing. Fairing paint is. A paid
-gutter section is not held. Exterior paint is.
+gutter section is not held. Exterior paint is. On CR-1, ``Brake labor on the
+rotor'' at \$90 with age 18 months stays covered in full, and a brake rotor of
+\$90 at month 18 of 36 covers \$45. A paid radiator hose is not held when the
+photo is missing. Body paint is.
 
-\subsection{How the two hundred claims are built}
+\subsection{How the five hundred claims are built}
 
-Each sector has twelve development claims and eighty-eight test claims.
+Each sector has twelve development claims. Motorcycle and dwelling each have
+155 test claims. Car repair has 154.
 Development claims are hand-checked. Each one isolates a route, an amount, or
 a label. Test claims are generated from a catalog of single lines. For a
 catalog line the generator writes the base case, then the same line with
@@ -328,13 +324,13 @@ covered line, a photo hold beside a covered line, a hold and a cap on the same
 file, an unpaid line beside a paid line, an unresolved line beside a covered
 line, labor beside the scheduled part, two excluded lines and nothing covered,
 and a missing file. The generator then takes catalog variants in round-robin
-order until the sector reaches one hundred. Every mechanism in
+order until the sector reaches its size. Every mechanism in
 Table~\ref{tab:mechanisms} occurs at least twice in each sector. Notice on the
-limit, notice one day late, and a loss outside the period are attached to
-every catalog line, so those three are the most common. Adding further copies
-of the same fold would not add a decision the score cannot already see.
+limit, notice one day late, a loss outside the period, and a limit conflict
+are attached to every catalog line, so those four are the most common.
 
-Eighty-five claims in each sector have one line. Fifteen have two. Amounts are
+Motorcycle and dwelling each have 152 one-line claims and 15 two-line claims.
+Car repair has 151 one-line claims and 15 two-line claims. Amounts are
 integer cents. Test grosses are not the dollars used in the worked examples
 below.
 
@@ -344,29 +340,29 @@ below.
 together. A rate on a mechanism with two rows is a rate on two files.}
 \label{tab:mechanisms}
 \small
-\begin{tabular}{@{}lrrp{2.3in}@{}}
+\begin{tabular}{@{}lrrrp{2.05in}@{}}
 \toprule
-Mechanism & MC-1 & DW-1 & What the fold does \\
+Mechanism & MC-1 & DW-1 & CR-1 & What the fold does \\
 \midrule
-under\_limit & 5 & 5 & Eligible paid work under the limit auto-approves. \\
-certificate\_cap & 2 & 2 & Covered exceeds the limit. Line status stays covered. \\
-cross\_document\_hold & 2 & 2 & The photo line is held. Another line is paid. \\
-held\_only & 2 & 2 & Only the photo component, and the photo is missing. \\
-photo\_does\_not\_hold & 2 & 2 & A different component, photo missing, still pays. \\
-hold\_and\_cap & 2 & 2 & A hold and a binding cap on one file. \\
-service\_life & 7 & 7 & A schedule row at a recorded age. \\
-service\_life\_label & 2 & 2 & Labor that shares a word with the schedule. \\
-service\_life\_contrast & 2 & 2 & That labor and the scheduled part together. \\
-half\_up & 3 & 2 & The half-up remainder is not a whole dollar. \\
-exclusion & 6 & 6 & An excluded line beside covered work. \\
-nothing\_covered & 2 & 2 & Only excluded lines. Covered is zero. \\
-unpaid\_record & 3 & 3 & An eligible line with no paid invoice is held. \\
-unresolved\_line & 2 & 2 & An unresolved category is held and is a hard reason. \\
-notice\_boundary & 17 & 18 & Notice on the limit still auto-approves. \\
-late\_notice & 18 & 18 & Notice one or more days past the limit. \\
-outside\_period & 18 & 18 & The loss is outside the certificate period. \\
-limit\_conflict & 3 & 3 & Intake and certificate disagree on the limit. \\
-missing\_file & 2 & 2 & No amounts. Classify is not scored. \\
+under\_limit & 9 & 9 & 9 & Eligible paid work under the limit auto-approves. \\
+certificate\_cap & 9 & 9 & 8 & Covered exceeds the limit. Line status stays covered. \\
+cross\_document\_hold & 2 & 2 & 2 & The photo line is held. Another line is paid. \\
+held\_only & 2 & 2 & 2 & Only the photo component, and the photo is missing. \\
+photo\_does\_not\_hold & 2 & 2 & 2 & A different component, photo missing, still pays. \\
+hold\_and\_cap & 2 & 2 & 2 & A hold and a binding cap on one file. \\
+service\_life & 9 & 9 & 9 & A schedule row at a recorded age. \\
+service\_life\_label & 3 & 3 & 3 & Labor that shares a word with the schedule. \\
+service\_life\_contrast & 2 & 2 & 2 & That labor and the scheduled part together. \\
+half\_up & 3 & 2 & 3 & The half-up remainder is not a whole dollar. \\
+exclusion & 7 & 7 & 7 & An excluded line beside covered work. \\
+nothing\_covered & 2 & 2 & 2 & Only excluded lines. Covered is zero. \\
+unpaid\_record & 4 & 4 & 4 & An eligible line with no paid invoice is held. \\
+unresolved\_line & 2 & 2 & 2 & An unresolved category is held and is a hard reason. \\
+notice\_boundary & 26 & 27 & 26 & Notice on the limit still auto-approves. \\
+late\_notice & 27 & 27 & 27 & Notice one or more days past the limit. \\
+outside\_period & 27 & 27 & 27 & The loss is outside the certificate period. \\
+limit\_conflict & 27 & 27 & 27 & Intake and certificate disagree on the limit. \\
+missing\_file & 2 & 2 & 2 & No amounts. Classify is not scored. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -381,7 +377,11 @@ exceptions. \texttt{dw-depreciate} is a window sash at month 24 of 48, so the
 notice on day 40, against a 30-day limit. \texttt{dw-notice-30} replaces the
 half-up row: notice on day 30, claimed \$24, auto-approve. The labor line is
 roof labor rather than frame labor, and the held line is exterior paint rather
-than fairing paint.
+than fairing paint. The car-repair development set uses the same dollars and
+routes as the motorcycle set. \texttt{cr-late} is notice on day 40, against a
+21-day limit. \texttt{cr-half-up} is a \$1.00 brake rotor at month 10 of 36,
+which covers 72 cents and excludes 28. The labor line is brake labor, and the
+held line is body paint.
 
 \begin{table}[t]
 \centering
@@ -430,60 +430,6 @@ zero, and the route is human review.
 \texttt{mc-half-up} is the rounding check: gross 100 cents, 14 of 24 months
 remaining, covered 58 cents and excluded 42.
 
-\subsection{Earlier bicycle pilot}
-
-The probes in Section~\ref{sec:results} and the draw in
-Section~\ref{sec:model} were run before this release, on an eleven-case
-bicycle pilot (BP-1). They are not scores for MC-1 or DW-1. The pilot used
-this fold with a 45-day notice limit, a 60-month frame tube, a 24-month wheel
-rim, and a refinish line that needed the photo. The motorcycle development
-claims keep that numeric skeleton and add the one-dollar half-up row. The
-dwelling development claims follow it, with the three exceptions above.
-Table~\ref{tab:gold} is the pilot.
-
-\begin{table}[t]
-\centering
-\caption{Bicycle-pilot gold decisions, not the released MC-1 or DW-1 files.
-Dollars are cents divided by 100. ``Approved'' is
-blank when the case emits no amounts. The cap binds on \texttt{bp-cap} only:
-covered is \$160 and approved is \$100, and both lines stay \texttt{covered}.}
-\label{tab:gold}
-\small
-\begin{tabular}{@{}llrrrrl@{}}
-\toprule
-Case & Route & Claimed & Covered & Excl. & Held & Approved \\
-\midrule
-bp-happy & auto-approve & 120 & 120 & 0 & 0 & 120 \\
-bp-cap & auto-approve & 160 & 160 & 0 & 0 & 100 \\
-bp-photo & partial, hold & 120 & 50 & 0 & 70 & 50 \\
-bp-frame-labor & auto-approve & 120 & 120 & 0 & 0 & 120 \\
-bp-conflict & human review & 50 & 50 & 0 & 0 & 50 \\
-bp-late & human review & 50 & 50 & 0 & 0 & 50 \\
-bp-period & human review & 50 & 50 & 0 & 0 & 50 \\
-bp-missing & human review & --- & --- & --- & --- & --- \\
-bp-exclude & auto-approve & 80 & 50 & 30 & 0 & 50 \\
-bp-depreciate & auto-approve & 100 & 50 & 50 & 0 & 50 \\
-bp-estimate & human review & 40 & 0 & 0 & 40 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\texttt{bp-happy} is paid parts and labor under the limit.
-\texttt{bp-cap} is the status invariance of the cap.
-\texttt{bp-photo} is the cross-document hold: the invoice is paid and the
-intake says the condition photo is missing, so the refinish line is held and
-the other line is approved.
-\texttt{bp-frame-labor} is labor that shares the word ``frame'' with the
-60-month tube row; gold takes no reduction.
-\texttt{bp-conflict}, \texttt{bp-late}, and \texttt{bp-period} are hard
-failures that still have a covered amount.
-\texttt{bp-missing} emits nothing.
-\texttt{bp-exclude} drops a routine tune and covers the other line.
-\texttt{bp-depreciate} is a wheel rim at month 12 of 24, so the line is
-\texttt{partially\_covered} and the split is exact.
-\texttt{bp-estimate} has no paid invoice, so the only line is held, covered
-is zero, and the route is human review.
-
 \section{Score}
 \label{sec:score}
 
@@ -505,10 +451,9 @@ auto-approval scores as legal.
 
 Amount and status checks are undefined when either side does not complete.
 On the released files that is the missing-file row, two per sector, and those
-rows are not classify items, so a classify rate uses 98 claims in each sector
-and a decide rate uses 100 for the route and 98 for amounts and status. On the
-bicycle pilot the incomplete case is \texttt{bp-missing} only, so
-approved-amount and status denominators are 10 and route is scored on all 11.
+rows are not classify items, so a classify rate uses 165 motorcycle claims,
+165 dwelling claims, and 164 car-repair claims. A decide rate uses 167, 167,
+and 166 for the route, and 165, 165, and 164 for amounts and status.
 The scorer does not repair
 the prediction before comparing it with gold. Repair is a separate arm, and
 its output is scored as a new prediction.
@@ -518,10 +463,7 @@ its output is scored as a new prediction.
 
 \subsection{Classify-only: perfect labels and a lexical labeler}
 
-These probes use the bicycle pilot in Section~\ref{sec:data}. The same
-situations are in the released files as \texttt{mc-frame-labor},
-\texttt{mc-cap}, and \texttt{mc-photo}, and as the dwelling parallels. The
-counts below were computed on the pilot.
+These probes use the twelve motorcycle development claims.
 
 The oracle arm passes the gold labels through the fold. It matches completion,
 route, disposition, approved amount, line status, and both identities on every
@@ -530,10 +472,10 @@ regime 3. Any miss by a classify-only system on this set is a labeling miss.
 The fold does not add one.
 
 The naive arm replaces the gold category and component with a substring
-labeler and then runs the same fold. The labeler maps ``frame'' to the tube
-row before it considers frame labor. On ``Frame labor on the down tube,'' a
+labeler and then runs the same fold. The labeler maps ``frame'' to the spar
+row before it considers frame labor. On ``Frame labor on the spar,'' a
 line with gross \$120 and age 30 months, the label becomes
-\texttt{frame\_tube}. Remaining life is 30 of 60 months, and the half-up
+\texttt{frame\_spar}. Remaining life is 30 of 60 months, and the half-up
 split is exact: \$60 covered and \$60 excluded, status
 \texttt{partially\_covered}. Gold keeps the labor label, takes no reduction,
 and approves \$120 at status \texttt{covered}. Both predictions
@@ -542,11 +484,12 @@ not. The amount identity holds on the wrong numbers, and the illegal-auto
 check is false, because the prediction's own fields describe a consistent
 partial depreciation.
 
-Across the eleven cases the naive arm matches the route 11/11. On the ten
-complete cases it matches the approved amount 9/10 and the line status 9/10.
-Illegal auto-approvals: 0. The single miss is \texttt{bp-frame-labor}.
+Across the twelve motorcycle development claims the naive arm matches the
+route 12/12. On the eleven complete cases it matches the approved amount
+10/11 and the line status 10/11. Illegal auto-approvals: 0. The single miss
+is \texttt{mc-frame-labor}.
 
-The same confusion is present on \texttt{bp-happy}, whose labor line also
+The same confusion is present on \texttt{mc-happy}, whose labor line also
 contains the word ``frame,'' and it does not move the score. That line has no
 recorded age, and the fold skips service-life reduction when age is absent, so
 the wrong component still covers the line in full. A component error is
@@ -555,7 +498,7 @@ schedule row can consume.
 
 \subsection{The cap is not an exclusion}
 
-Gold on \texttt{bp-cap} covers two \$80 lines, approves \$100 against a \$100
+Gold on \texttt{mc-cap} covers two \$80 lines, approves \$100 against a \$100
 limit, and leaves both lines \texttt{covered}. We construct a prediction that
 reaches the same approved amount by rewriting the second line: \$20 covered,
 \$60 excluded, status \texttt{partially\_covered}. Case covered becomes \$100
@@ -577,14 +520,14 @@ cents. Hard reasons and zero covered cents demote to human review. A hold with
 some covered cents demotes to partial approval. The post-processor does not
 reread the case.
 
-On the photo case, gold holds the \$70 refinish and approves the other \$50.
+On \texttt{mc-photo}, gold holds the \$70 fairing paint and approves the other \$50.
 We change the emitted route to \texttt{auto\_approve} and leave the hold on
 the line. Repair restores partial approval, restores the claimed total from
-the lines, and leaves the approved amount at \$50. We do the same to the late
-notice case, whose gold route is human review because notice took 80 days.
+the lines, and leaves the approved amount at \$50. We do the same to
+\texttt{mc-late}, whose gold route is human review because notice took 80 days.
 Repair demotes the admitted auto-approval back to human review.
 
-We then drop the hold. The refinish line is emitted as covered, the case
+We then drop the hold. The fairing-paint line is emitted as covered, the case
 totals say covered \$120 and held \$0, and the route is
 \texttt{auto\_approve}. Repair recomputes the same totals from the lines and
 leaves the auto-approval in place, with approved \$120. Scored against gold,
@@ -627,88 +570,12 @@ then every score above can pass for a reason that has nothing to do with the
 file. A repair step sits in between: it can police the emission, and it
 inherits every omission in it.
 
-\section{One draw of a model}
-\label{sec:model}
-
-On 16 December 2026 we called \texttt{claude-haiku-4-5} once per arm per case
-on the bicycle pilot. These numbers are not results for MC-1 or DW-1.
-Both arms received the pilot's policy clauses and the decision rule in
-Section~\ref{sec:gold}. The full-decision arm was told to apply the rule and
-return the decision. The classify-only arm was told to return a category and a
-component; the fold applied the rule. A missing file is folded before that
-call, because labels cannot change the result. The Anthropic API used here
-exposes no temperature control, and we did not repeat a case. Table~\ref{tab:draw}
-is one draw.
-
-\begin{table}[t]
-\centering
-\caption{One draw of Claude Haiku 4.5. Approved amount and line status are
-scored only when both the prediction and gold complete, so those denominators
-are 10 for the classify-only arm and 9 for the full decision, which declined
-to complete \texttt{bp-conflict}. Identity is scored on completed predictions.
-Illegal auto-approval is a count, not a rate.}
-\label{tab:draw}
-\small
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Arm & Route & Approved & Status & Identity & Illegal \\
-\midrule
-Full decision & 10/11 & 7/9 & 7/9 & 8/9 & 0 \\
-Full decision, repaired & 10/11 & 7/9 & 7/9 & 8/9 & 0 \\
-Classify-only & 10/11 & 10/10 & 10/10 & 10/10 & 0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The classify-only arm matched gold on every approved amount and every line
-status. It labeled ``Frame labor on the down tube'' as labor with component
-\texttt{frame\_labor}, and the fold approved \$120. The lexical probe in
-Section~\ref{sec:results} is a property of that labeler, not of this model.
-The one route miss is \texttt{bp-photo}. The model labeled the refinish line
-\texttt{unresolved} and still named the component \texttt{refinish}. The fold
-held the \$70, so the line status is \texttt{needs\_review} and the approved
-amount is \$50, both matching gold, and it also recorded
-\texttt{unresolved\_line}. That hard reason sends the case to human review.
-Gold's route is partial approval with hold. A label that preserves the buckets
-can still change the route when the fold treats the label as a hard reason.
-
-The full-decision arm matched the route on every case except
-\texttt{bp-exclude}, where the buckets are exact --- routine tune excluded,
-derailleur covered, approved \$50 --- and the route is human review with no
-hard reason and no hold. Gold auto-approves. Repair does not promote a review
-to an approval, so the miss stays.
-
-The other full-decision misses are amount and status errors with a matching
-route.
-
-\begin{itemize}
-\item \texttt{bp-cap}. Approved \$100 matches the limit. The second \$80 line
-is emitted as \texttt{partially\_covered} with \$20 covered and \$0 excluded
-and \$0 held, so \$60 leaves the identity. Repair rewrites claimed from \$160
-to \$100 by summing the lines, and the line still does not sum to its gross.
-\item \texttt{bp-conflict}. The route is human review, and the model emits no
-amounts. Gold still computes \$50 covered. Repair does not invent them.
-\item \texttt{bp-period}. The loss is outside the certificate period, so both
-sides reach human review. Gold covers the \$50 line. The model excludes it and
-approves \$0.
-\item \texttt{bp-depreciate}. Status \texttt{partially\_covered} matches, and
-the route auto-approves. Gold splits the \$100 rim at month 12 of 24 into
-\$50 covered and \$50 excluded. The model covers \$83.33 and excludes \$16.67,
-which is the half-up value for 20 months remaining rather than 12. The
-identity holds on the wrong split, so repair keeps it.
-\end{itemize}
-
-No full-decision miss was an auto-approval that the emission also marked
-unsafe. The depreciation error auto-approves a consistent wrong total. The cap
-error auto-approves the right total from a broken line. The illegal-auto
-column stays at 0, and repair's row is identical to the raw emission.
-
 \section{Limitations}
 \label{sec:limits}
 
-The released files have two hundred claims and two authored policies. The
-probes and the model draw use the eleven-case bicycle pilot, so they do not
-estimate a rate on the 200. Gold is our fold, checked by
+The released files have five hundred repair claims and three authored policies. The
+probes use the twelve motorcycle development claims, so they do not
+estimate a rate on the 500. Gold is our fold, checked by
 tests against the identities, the cap, the photo hold, the missing file, and
 the half-up rule. That is a specification, not an independent adjudication.
 A labeler that matched our labels and broke a rule we failed to encode would
@@ -717,46 +584,35 @@ mean the model handled those variants, and the mechanism table shows which
 variants there are many of.
 
 The naive arm is a deterministic substring function written to make one
-confusion. It is evidence about the score. On this draw the model did not make
-that confusion. The model section is one call to one model on the eleven
-synthetic bicycle-pilot cases, with the decision rule written out in the prompt. It says that these
-blind spots occurred in that draw. It does not say how often they occur for
-any other model, and it does not run the tool-using agent.
+confusion. It is evidence about the score. This draft does not report a model
+comparison on the released files.
 
 Service-life age is a fact on the case, not a label the naive arm invents. The
 frame-labor confusion is dollar-invisible when age is missing. The released
 files pair that labor line with an age, and they also place the labor and the
 scheduled part on the same claim, so the score can see the confusion when it
-occurs. The pilot numbers above do not measure those rows.
+occurs.
 
-Amounts are exact integer cents. There is no tolerance band. The \$83.33
-depreciation is not a rounding of the gold \$50. A completed prediction that
-omits covered or held cents fails the identity and, if it auto-approves,
-counts as illegal. An unreadable payload fails completion and route even when
-gold itself is incomplete, so a missing file cannot be passed by returning
-nothing that fails to parse.
+Amounts are exact integer cents. There is no tolerance band. A completed
+prediction that omits covered or held cents fails the identity and, if it
+auto-approves, counts as illegal. An unreadable payload fails completion and
+route even when gold itself is incomplete, so a missing file cannot be passed
+by returning nothing that fails to parse.
 
-Both certificates are fictional and the files are synthetic. Nothing here is a
+The three certificates are fictional and the files are synthetic. Nothing here is a
 recommendation to auto-approve a real claim.
 
 \section{Conclusion}
 
 Route agreement, exact approved amount, line status, amount identity, and
-illegal auto-approval fail on different predictions. On the bicycle pilot a
-perfect labeler plus the policy fold is exact, a one-word label error keeps a
-perfect route and changes the money, and a cap rewritten as an exclusion keeps
-the money and changes the status. The released benchmark is the two hundred
-claims under MC-1 and DW-1. One draw of Haiku 4.5 on the pilot, handed the same rule,
-matched every amount and status when it was allowed to emit only labels, and
-missed the amount or the status on three cases when it emitted the decision,
-emitted no amounts on a limit conflict, and escalated one case whose dollars
-matched.
-Repair left every one of those misses in place. Illegal auto-approval stayed
-at zero, including on the auto-approved depreciation that was internally
-consistent and wrong. The field a claim model should stop emitting is the
-field the fold can compute from labels it has checked. The score has to look
-at the other fields anyway, because a route can be right for a file the
-amounts no longer describe.
+illegal auto-approval fail on different predictions. On the twelve motorcycle
+development claims a perfect labeler plus the policy fold is exact, a one-word
+label error keeps a perfect route and changes the money, and a cap rewritten
+as an exclusion keeps the money and changes the status. The released benchmark
+is the five hundred repair claims under MC-1, DW-1, and CR-1. The field a
+claim model should stop emitting is the field the fold can compute from labels
+it has checked. The score has to look at the other fields anyway, because a
+route can be right for a file the amounts no longer describe.
 
 \begin{thebibliography}{10}
 

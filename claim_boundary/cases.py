@@ -1,4 +1,4 @@
-"""Hand-checked dev claims. One motorcycle set and one dwelling set."""
+"""Hand-checked dev claims. Motorcycle, dwelling, and car-repair sets."""
 
 from __future__ import annotations
 
@@ -253,8 +253,116 @@ def dwelling_dev() -> tuple[tuple[Case, str], ...]:
     )
 
 
+def car_dev() -> tuple[tuple[Case, str], ...]:
+    return (
+        (
+            _case(
+                "cr-happy",
+                "CR-1",
+                (
+                    _line(0, "New brake rotor", "component", 8000, component="brake_rotor", age_months=0),
+                    _line(1, "Brake labor on the rotor", "labor", 4000, component="brake_labor"),
+                ),
+            ),
+            "under_limit",
+        ),
+        (
+            _case(
+                "cr-cap",
+                "CR-1",
+                (
+                    _line(0, "Replacement rotor", "component", 8000),
+                    _line(1, "Labor to fit the rotor", "labor", 8000, component="brake_labor"),
+                ),
+                limit_cents=10000,
+            ),
+            "certificate_cap",
+        ),
+        (
+            _case(
+                "cr-photo",
+                "CR-1",
+                (
+                    _line(0, "Radiator hose", "component", 5000),
+                    _line(1, "Body paint", "component", 7000, component="body_paint"),
+                ),
+                photo_included=False,
+            ),
+            "cross_document_hold",
+        ),
+        (
+            _case(
+                "cr-brake-labor",
+                "CR-1",
+                (
+                    _line(
+                        0,
+                        "Brake labor on the rotor",
+                        "labor",
+                        12000,
+                        component="brake_labor",
+                        age_months=18,
+                    ),
+                ),
+            ),
+            "service_life_label",
+        ),
+        (
+            _case("cr-conflict", "CR-1", (_line(0, "Wheel bearing", "component", 5000),), limit_conflict=True),
+            "limit_conflict",
+        ),
+        (
+            _case("cr-late", "CR-1", (_line(0, "Cabin filter housing", "component", 5000),), notice_days=40),
+            "late_notice",
+        ),
+        (
+            _case("cr-period", "CR-1", (_line(0, "Control arm", "component", 5000),), in_period=False),
+            "outside_period",
+        ),
+        (
+            _case("cr-missing", "CR-1", (_line(0, "Hub assembly", "component", 5000),), missing_file=True),
+            "missing_file",
+        ),
+        (
+            _case(
+                "cr-exclude",
+                "CR-1",
+                (
+                    _line(0, "Scheduled maintenance", "maintenance", 3000),
+                    _line(1, "Radiator hose", "component", 5000),
+                ),
+            ),
+            "exclusion",
+        ),
+        (
+            _case(
+                "cr-depreciate",
+                "CR-1",
+                (_line(0, "Worn brake rotor", "component", 10000, component="brake_rotor", age_months=18),),
+            ),
+            "service_life",
+        ),
+        (
+            _case(
+                "cr-estimate",
+                "CR-1",
+                (_line(0, "Unpaid strut", "component", 4000, record="estimate"),),
+            ),
+            "unpaid_record",
+        ),
+        (
+            _case(
+                "cr-half-up",
+                "CR-1",
+                (_line(0, "Small rotor, half-up cents", "component", 100, component="brake_rotor", age_months=10),),
+            ),
+            "half_up",
+        ),
+    )
+
+
 def dev_cases() -> tuple[tuple[Case, str], ...]:
-    return motorcycle_dev() + dwelling_dev()
+    return motorcycle_dev() + dwelling_dev() + car_dev()
 
 
 def benchmark_cases() -> tuple[Case, ...]:
