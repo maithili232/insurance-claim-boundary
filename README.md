@@ -19,6 +19,19 @@ The cap changes the approved amount and does not change line status. Route agree
 
 `python -m claim_boundary live` runs a full decision and a classify-only call through the same scorer. Add `--dataset benchmark/v1` to score the released claims, and `--split dev` or `--split test` to score one split. `python -m claim_boundary agent` runs the tool-using agent on the same scorer. The default agent split is the 36 development claims. Put the key in `.env` as `ANTHROPIC_API_KEY=...`. That file is gitignored. `python -m claim_boundary dataset` writes `benchmark/v1`.
 
+## Development draw
+
+On 21 December 2026, Claude Haiku 4.5 was scored once on the 36 development claims. These are development scores, not a rate on the 464 test claims, and not a comparison across models.
+
+| Arm | Route | Approved | Status | Identity | Illegal auto |
+|---|---|---|---|---|---|
+| Classify-only | 34/36 | 31/33 | 31/33 | 33/33 | 0 |
+| Full decision | 29/36 | 24/30 | 26/30 | 26/30 | 0 |
+| Full decision, repaired | 29/36 | 24/30 | 26/30 | 27/30 | 0 |
+| Agent | 36/36 | 32/33 | 32/33 | 33/33 | 0 |
+
+The agent called the fold on 33 of 36 claims. The three missing-file claims were folded before the agent ran. The case files are in `artifacts/live` and `artifacts/agent`. The 464 test claims have not been scored.
+
 ## Setup
 
 ```powershell

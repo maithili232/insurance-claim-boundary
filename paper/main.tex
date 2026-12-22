@@ -41,7 +41,14 @@ exclusion matches the approved amount and fails the line status. A
 post-processor that recomputes totals from fields the prediction already
 emitted can demote an auto-approval the prediction itself admits is unsafe. It
 cannot recover a hold the prediction never emitted, and the illegal-auto check
-then agrees with the wrong decision.
+then agrees with the wrong decision. One draw of Claude Haiku 4.5 on the 36
+development claims keeps that split. Classify-only matches the route on 34 of
+36 and the approved amount on 31 of 33. The tool-using agent calls the fold on
+every claim the model sees and matches the route on all 36 and the approved
+amount on 32 of 33. Full decision matches the route on 29 of 36 and the
+approved amount on 24 of 30. Illegal auto-approval stays at zero on every arm.
+These counts are development scores. They are not a rate on the 464 test
+claims.
 \end{abstract}
 
 \section{Introduction}
@@ -82,13 +89,14 @@ identity, and misses the line status.
 admitted illegal auto-approval and leaves a dropped hold approved.
 \end{enumerate}
 
-The contribution is the measurement.
+The contribution is the measurement. One model, run once on the development
+claims, is a check that the blind spots survive contact with a live emission.
 Section~\ref{sec:related} places the boundary next to work that already
 delegates calculation to an external procedure. Section~\ref{sec:task} defines
 the decision. Section~\ref{sec:gold} specifies the fold.
 Section~\ref{sec:data} specifies the released files.
 Section~\ref{sec:score} defines the score. Section~\ref{sec:results} reports
-the probes.
+the probes. Section~\ref{sec:model} reports the development draw.
 Section~\ref{sec:limits} states what that evidence does not show.
 
 \section{Related work}
@@ -111,8 +119,8 @@ ReAct interleaves model reasoning with actions against an external
 environment \cite{yao2023react}. A tool-using claim agent can call the fold,
 or it can emit the route and the amounts itself. Those are different systems,
 and a route score does not tell them apart. The harness scores either one
-once it returns the prediction record defined below. That agent is specified
-and not run in this paper.
+once it returns the prediction record defined below. Section~\ref{sec:model}
+reports one development draw of that agent.
 
 \paragraph{Legal and insurance benchmarks.}
 CUAD measures whether a model can highlight contract spans a lawyer should
@@ -182,8 +190,9 @@ decision. The score is applied to whatever prediction comes back.
 
 The score is the same function for all four. This draft reports regime 3 with
 a perfect labeler and a lexical labeler on the twelve motorcycle development
-claims, and regime 2 on constructed emissions. A model call and the tool-using
-agent are specified and not reported here.
+claims, and regime 2 on constructed emissions. Section~\ref{sec:model} reports
+one draw of regimes 1, 2, 3, and 4 on the 36 development claims. The 464 test
+claims are not scored here.
 
 \section{Gold fold}
 \label{sec:gold}
@@ -540,6 +549,91 @@ Repair is a consistency pass over an emission. It is a sound way to enforce
 \eqref{eq:identity} and to demote an auto-approval the emission admits is
 unsafe. It is not a reconstruction of the case.
 
+\section{One draw on the development claims}
+\label{sec:model}
+
+On 21 December 2026 we called \texttt{claude-haiku-4-5} on the 36 development
+claims. Each claim was scored once per arm. The classify-only arm and the
+full-decision arm received the certificate clauses and the decision rule in
+Section~\ref{sec:gold}. Classify-only returned a category and a component, and
+the fold applied the rule. Full decision returned the decision. Repair then
+rewrote that emission from its own fields. The agent received the same public
+case and could call the fold or submit a decision. A missing file is folded
+before the classify-only call and before the agent, because labels cannot
+change that result. We did not repeat a case. Table~\ref{tab:draw} is one
+draw. It is not a score for the 464 test claims, and it is not a comparison
+across models.
+
+\begin{table}[t]
+\centering
+\caption{One draw of Claude Haiku 4.5 on the 36 development claims. Approved
+amount and line status are scored only when both the prediction and gold
+complete. Identity is scored on completed predictions. Illegal auto-approval
+is a count. The agent called the fold on 33 of 36 claims. The three
+missing-file claims were folded before the agent ran.}
+\label{tab:draw}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & Route & Approved & Status & Identity & Illegal \\
+\midrule
+Full decision & 29/36 & 24/30 & 26/30 & 26/30 & 0 \\
+Full decision, repaired & 29/36 & 24/30 & 26/30 & 27/30 & 0 \\
+Classify-only & 34/36 & 31/33 & 31/33 & 33/33 & 0 \\
+Agent & 36/36 & 32/33 & 32/33 & 33/33 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Classify-only missed four claims, and each miss is a label. On
+\texttt{mc-frame-labor} the model labeled the labor line \texttt{labor} with
+component \texttt{frame\_spar}. The fold depreciated \$120 to \$60. The route
+still auto-approved. On \texttt{mc-photo} and \texttt{dw-photo} the model
+labeled the paint line \texttt{unresolved} and still named the photo
+component. The fold held the \$70, so the approved amount matched gold, and
+the unresolved label also recorded \texttt{unresolved\_line}. That hard reason
+sends the claim to human review. Gold's route is partial approval with hold.
+On \texttt{cr-late} the model labeled the cabin-filter line
+\texttt{maintenance}. The fold excluded \$50. Gold covers that \$50. Both
+sides route to human review, because notice took 40 days against a 21-day
+limit.
+
+The agent called the fold on every claim the model saw. Its only miss is the
+same \texttt{cr-late} label: maintenance, approved \$0, status excluded. The
+route still matches. On this development set, once the fold is in the loop,
+the remaining error is the label.
+
+Full decision missed the route, the amount, and the status on different
+claims. Illegal auto-approval stayed at zero, including on wrong
+auto-approvals that were internally consistent.
+
+\begin{itemize}
+\item On \texttt{mc-exclude}, \texttt{dw-exclude}, and \texttt{cr-exclude}, the
+buckets and the \$50 approved amount matched gold, and the route was human
+review. Gold auto-approves. Repair does not promote a review to an approval.
+\item On \texttt{mc-estimate}, \texttt{dw-estimate}, and \texttt{cr-estimate},
+the hold and the \$0 approved amount matched, and the route was partial
+approval with hold. Gold sends a claim with nothing covered to human review.
+\item On \texttt{mc-photo}, the held dollars matched and the route was human
+review. The held line also carried \$70 covered, so the identity failed.
+Repair trusted the lines and raised the approved amount from \$50 to \$120.
+\item On \texttt{mc-cap} and \texttt{cr-cap}, the approved \$100 matched the
+limit. Covered was rewritten to \$100, so the identity failed. On
+\texttt{mc-cap} a line was also marked \texttt{partially\_covered}.
+\item Service life was applied incorrectly. \texttt{mc-half-up} paid the
+\$1.00 tire in full. \texttt{dw-depreciate} approved \$72 instead of \$48.
+\texttt{cr-half-up} approved 83 cents instead of 72.
+\item Hard reasons sometimes erased the dollars. \texttt{mc-late},
+\texttt{dw-conflict}, and \texttt{cr-conflict} emitted no amounts.
+\texttt{mc-period} held the \$50 line. \texttt{cr-period} excluded it. Gold
+still covers \$50 on those files and routes them to a person.
+\end{itemize}
+
+Repair restored the missing approved amount on \texttt{mc-conflict}, where the
+line dollars were already present. It left the route misses in place. The
+identity count rose from 26/30 to 27/30. Repair is a consistency pass over the
+emission. It does not reread the case.
+
 \section{What the score is for}
 \label{sec:discuss}
 
@@ -574,8 +668,9 @@ inherits every omission in it.
 \label{sec:limits}
 
 The released files have five hundred repair claims and three authored policies. The
-probes use the twelve motorcycle development claims, so they do not
-estimate a rate on the 500. Gold is our fold, checked by
+probes use the twelve motorcycle development claims, and the model draw uses
+the 36 development claims, so neither estimates a rate on the 464 test claims.
+Gold is our fold, checked by
 tests against the identities, the cap, the photo hold, the missing file, and
 the half-up rule. That is a specification, not an independent adjudication.
 A labeler that matched our labels and broke a rule we failed to encode would
@@ -584,8 +679,12 @@ mean the model handled those variants, and the mechanism table shows which
 variants there are many of.
 
 The naive arm is a deterministic substring function written to make one
-confusion. It is evidence about the score. This draft does not report a model
-comparison on the released files.
+confusion. It is evidence about the score. On this draw the model made that
+confusion on \texttt{mc-frame-labor}. The model section is one call to one
+model on the 36 synthetic development claims, with the decision rule written
+out in the prompt. It says that these blind spots occurred in that draw. It
+does not say how often they occur for any other model, and it does not score
+the 464 test claims.
 
 Service-life age is a fact on the case, not a label the naive arm invents. The
 frame-labor confusion is dollar-invisible when age is missing. The released
@@ -608,8 +707,11 @@ Route agreement, exact approved amount, line status, amount identity, and
 illegal auto-approval fail on different predictions. On the twelve motorcycle
 development claims a perfect labeler plus the policy fold is exact, a one-word
 label error keeps a perfect route and changes the money, and a cap rewritten
-as an exclusion keeps the money and changes the status. The released benchmark
-is the five hundred repair claims under MC-1, DW-1, and CR-1. The field a
+as an exclusion keeps the money and changes the status. One draw of Haiku 4.5
+on the 36 development claims keeps that split. Classify-only and the agent,
+which called the fold, stay closer to gold than the arm that emits the whole
+decision. The remaining agent miss is a label. The released benchmark is the
+five hundred repair claims under MC-1, DW-1, and CR-1. The field a
 claim model should stop emitting is the field the fold can compute from labels
 it has checked. The score has to look at the other fields anyway, because a
 route can be right for a file the amounts no longer describe.

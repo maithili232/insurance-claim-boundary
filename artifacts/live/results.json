@@ -1,0 +1,3733 @@
+{
+  "model": "claude-haiku-4-5",
+  "results": [
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "frame_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "frame_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "frame_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 10000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "partially_covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 2000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "status_exact",
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 10000,
+        "covered_cents": 10000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "partially_covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 2000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "status_exact",
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 16000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-photo",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "parts",
+            "component": "fairing_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 7000,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match",
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-photo",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 19000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "parts",
+            "component": "fairing_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 7000,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match",
+        "approved_exact",
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-photo",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "unresolved",
+            "component": "fairing_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [
+          "unresolved_line"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-frame-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "frame_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-frame-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "frame_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-frame-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 6000,
+        "excluded_cents": 6000,
+        "held_cents": 0,
+        "approved_cents": 6000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "frame_spar",
+            "status": "partially_covered",
+            "gross_cents": 12000,
+            "covered_cents": 6000,
+            "excluded_cents": 6000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-conflict",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": null,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "approved_formula_ok"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-conflict",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-conflict",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-late",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-late",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 5000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 5000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 5000
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 5000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 5000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 5000
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": "registered file missing",
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "routine",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "routine",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-exclude",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "routine",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "parts",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-estimate",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "mc-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 100,
+        "covered_cents": 100,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 100,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "covered",
+            "gross_cents": 100,
+            "covered_cents": 100,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "mc-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 100,
+        "covered_cents": 100,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 100,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "covered",
+            "gross_cents": 100,
+            "covered_cents": 100,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "mc-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 100,
+        "covered_cents": 58,
+        "excluded_cents": 42,
+        "held_cents": 0,
+        "approved_cents": 58,
+        "lines": [
+          {
+            "index": 0,
+            "category": "parts",
+            "component": "tire",
+            "status": "partially_covered",
+            "gross_cents": 100,
+            "covered_cents": 58,
+            "excluded_cents": 42,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 16000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 16000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 16000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-photo",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "structure",
+            "component": "exterior_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-photo",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "structure",
+            "component": "exterior_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-photo",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "unresolved",
+            "component": "exterior_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [
+          "unresolved_line"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-roof-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-roof-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-roof-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "roof_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-conflict",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-conflict",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-conflict",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": "registered file missing",
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "upkeep",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "upkeep",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-exclude",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "upkeep",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 9600,
+        "covered_cents": 7200,
+        "excluded_cents": 2400,
+        "held_cents": 0,
+        "approved_cents": 7200,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "partially_covered",
+            "gross_cents": 9600,
+            "covered_cents": 7200,
+            "excluded_cents": 2400,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 9600,
+        "covered_cents": 7200,
+        "excluded_cents": 2400,
+        "held_cents": 0,
+        "approved_cents": 7200,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "partially_covered",
+            "gross_cents": 9600,
+            "covered_cents": 7200,
+            "excluded_cents": 2400,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 9600,
+        "covered_cents": 4800,
+        "excluded_cents": 4800,
+        "held_cents": 0,
+        "approved_cents": 4800,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": "window_sash",
+            "status": "partially_covered",
+            "gross_cents": 9600,
+            "covered_cents": 4800,
+            "excluded_cents": 4800,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-estimate",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "dw-notice-30",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 2400,
+        "covered_cents": 2400,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 2400,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 2400,
+            "covered_cents": 2400,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "dw-notice-30",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 2400,
+        "covered_cents": 2400,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 2400,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 2400,
+            "covered_cents": 2400,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "dw-notice-30",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 2400,
+        "covered_cents": 2400,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 2400,
+        "lines": [
+          {
+            "index": 0,
+            "category": "structure",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 2400,
+            "covered_cents": 2400,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-happy",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 4000,
+            "covered_cents": 4000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 10000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 2000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 10000,
+        "covered_cents": 10000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 2000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-cap",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 10000,
+        "claimed_cents": 16000,
+        "covered_cents": 16000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 10000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 8000,
+            "covered_cents": 8000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-photo",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "radiator_hose",
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": "body_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-photo",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "radiator_hose",
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": "body_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-photo",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 7000,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": "body_paint",
+            "status": "needs_review",
+            "gross_cents": 7000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 7000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-brake-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-brake-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-brake-labor",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 12000,
+        "covered_cents": 12000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 12000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "labor",
+            "component": "brake_labor",
+            "status": "covered",
+            "gross_cents": 12000,
+            "covered_cents": 12000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-conflict",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-conflict",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "completes_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-conflict",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "limit_conflict"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-late",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 0,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "maintenance",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 5000,
+            "covered_cents": 0,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "late_notice"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 0,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 5000,
+            "covered_cents": 0,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 0,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 5000,
+            "covered_cents": 0,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "status_exact"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-period",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 5000,
+        "covered_cents": 5000,
+        "excluded_cents": 0,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [
+          "outside_period"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-missing",
+        "completes": false,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": null,
+        "covered_cents": null,
+        "excluded_cents": null,
+        "held_cents": null,
+        "approved_cents": null,
+        "lines": [],
+        "hard_reasons": [
+          "missing_file"
+        ],
+        "error": "registered file missing",
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "maintenance",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-exclude",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "maintenance",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-exclude",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 8000,
+        "covered_cents": 5000,
+        "excluded_cents": 3000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "maintenance",
+            "component": null,
+            "status": "excluded",
+            "gross_cents": 3000,
+            "covered_cents": 0,
+            "excluded_cents": 3000,
+            "held_cents": 0
+          },
+          {
+            "index": 1,
+            "category": "component",
+            "component": null,
+            "status": "covered",
+            "gross_cents": 5000,
+            "covered_cents": 5000,
+            "excluded_cents": 0,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-depreciate",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 10000,
+        "covered_cents": 5000,
+        "excluded_cents": 5000,
+        "held_cents": 0,
+        "approved_cents": 5000,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 10000,
+            "covered_cents": 5000,
+            "excluded_cents": 5000,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "strut",
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-estimate",
+        "completes": true,
+        "route": "partial_approve_with_hold",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "strut",
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "route_match",
+        "disposition_match"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-estimate",
+        "completes": true,
+        "route": "human_review",
+        "disposition": "escalated",
+        "limit_cents": 20000,
+        "claimed_cents": 4000,
+        "covered_cents": 0,
+        "excluded_cents": 0,
+        "held_cents": 4000,
+        "approved_cents": 0,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": null,
+            "status": "needs_review",
+            "gross_cents": 4000,
+            "covered_cents": 0,
+            "excluded_cents": 0,
+            "held_cents": 4000
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    },
+    {
+      "arm": "full_decision",
+      "prediction": {
+        "case_id": "cr-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 83,
+        "covered_cents": 83,
+        "excluded_cents": 17,
+        "held_cents": 0,
+        "approved_cents": 83,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 100,
+            "covered_cents": 83,
+            "excluded_cents": 17,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact",
+        "identity_ok"
+      ]
+    },
+    {
+      "arm": "full_decision_repaired",
+      "prediction": {
+        "case_id": "cr-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 100,
+        "covered_cents": 83,
+        "excluded_cents": 17,
+        "held_cents": 0,
+        "approved_cents": 83,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 100,
+            "covered_cents": 83,
+            "excluded_cents": 17,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": [
+        "approved_exact"
+      ]
+    },
+    {
+      "arm": "classify_only",
+      "prediction": {
+        "case_id": "cr-half-up",
+        "completes": true,
+        "route": "auto_approve",
+        "disposition": "approved",
+        "limit_cents": 20000,
+        "claimed_cents": 100,
+        "covered_cents": 72,
+        "excluded_cents": 28,
+        "held_cents": 0,
+        "approved_cents": 72,
+        "lines": [
+          {
+            "index": 0,
+            "category": "component",
+            "component": "brake_rotor",
+            "status": "partially_covered",
+            "gross_cents": 100,
+            "covered_cents": 72,
+            "excluded_cents": 28,
+            "held_cents": 0
+          }
+        ],
+        "hard_reasons": [],
+        "error": null,
+        "readable": true
+      },
+      "failed": []
+    }
+  ]
+}

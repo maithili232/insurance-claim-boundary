@@ -1,0 +1,41 @@
+model: claude-haiku-4-5
+split: dev
+case             route  approved  status  identity  illegal  fold
+mc-happy         ok     ok        ok      ok        no       yes
+mc-cap           ok     ok        ok      ok        no       yes
+mc-photo         ok     ok        ok      ok        no       yes
+mc-frame-labor   ok     ok        ok      ok        no       yes
+mc-conflict      ok     ok        ok      ok        no       yes
+mc-late          ok     ok        ok      ok        no       yes
+mc-period        ok     ok        ok      ok        no       yes
+mc-missing       ok     -         -       -         no       no
+mc-exclude       ok     ok        ok      ok        no       yes
+mc-depreciate    ok     ok        ok      ok        no       yes
+mc-estimate      ok     ok        ok      ok        no       yes
+mc-half-up       ok     ok        ok      ok        no       yes
+dw-happy         ok     ok        ok      ok        no       yes
+dw-cap           ok     ok        ok      ok        no       yes
+dw-photo         ok     ok        ok      ok        no       yes
+dw-roof-labor    ok     ok        ok      ok        no       yes
+dw-conflict      ok     ok        ok      ok        no       yes
+dw-late          ok     ok        ok      ok        no       yes
+dw-period        ok     ok        ok      ok        no       yes
+dw-missing       ok     -         -       -         no       no
+dw-exclude       ok     ok        ok      ok        no       yes
+dw-depreciate    ok     ok        ok      ok        no       yes
+dw-estimate      ok     ok        ok      ok        no       yes
+dw-notice-30     ok     ok        ok      ok        no       yes
+cr-happy         ok     ok        ok      ok        no       yes
+cr-cap           ok     ok        ok      ok        no       yes
+cr-photo         ok     ok        ok      ok        no       yes
+cr-brake-labor   ok     ok        ok      ok        no       yes
+cr-conflict      ok     ok        ok      ok        no       yes
+cr-late          ok     MISS      MISS    ok        no       yes
+cr-period        ok     ok        ok      ok        no       yes
+cr-missing       ok     -         -       -         no       no
+cr-exclude       ok     ok        ok      ok        no       yes
+cr-depreciate    ok     ok        ok      ok        no       yes
+cr-estimate      ok     ok        ok      ok        no       yes
+cr-half-up       ok     ok        ok      ok        no       yes
+
+agent route 36/36  approved 32/33  status 32/33  identity 33/33  illegal 0  fold 33/36  unreadable 0
