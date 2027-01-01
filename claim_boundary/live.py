@@ -268,8 +268,8 @@ class AnthropicClient:
             "messages": [{"role": "user", "content": user}],
             "output_config": {"format": {"type": "json_schema", "schema": schema}},
         }
-        if "haiku" not in self.model.lower():
-            request["thinking"] = {"type": "disabled"}
+        if _uses_adaptive_thinking(self.model):
+            request["thinking"] = {"type": "adaptive"}
             request["output_config"]["effort"] = "low"
         last_error: Exception | None = None
         for attempt in range(1, self.attempts + 1):
@@ -292,8 +292,9 @@ class AnthropicClient:
             "messages": messages,
             "tools": tools,
         }
-        if "haiku" not in self.model.lower():
-            request["thinking"] = {"type": "disabled"}
+        if _uses_adaptive_thinking(self.model):
+            request["thinking"] = {"type": "adaptive"}
+            request["output_config"] = {"effort": "low"}
         last_error: Exception | None = None
         for attempt in range(1, self.attempts + 1):
             try:
@@ -309,6 +310,151 @@ class AnthropicClient:
                 raise RuntimeError(f"{self.model} stopped with {stop_reason}")
             return [_block_dict(block) for block in getattr(message, "content", ())]
         raise RuntimeError(f"{self.model} failed: {last_error}")
+
+
+class OpenAIClient:
+    """JSON calls and tool turns through the OpenAI Responses API. The key stays in the environment."""
+
+    def __init__(self, model: str, *, api_key: str | None = None, attempts: int = 2) -> None:
+        self.model = model
+        self.attempts = attempts
+        self._assistant_outputs: list[list[dict]] = []
+        load_env()
+        key = api_key or os.environ.get("OPENAI_API_KEY")
+        if not key:
+            raise RuntimeError("OPENAI_API_KEY is not set. Put it in .env as OPENAI_API_KEY=...")
+        try:
+            import openai
+        except ModuleNotFoundError as exc:
+            raise RuntimeError("the openai package is not installed") from exc
+        self._client = openai.OpenAI(api_key=key, timeout=120.0)
+
+    def complete(self, *, system: str, user: str, schema: dict) -> dict:
+        response = self._respond(
+            instructions=system,
+            input=[{"role": "user", "content": user}],
+            text={
+                "format": {
+                    "type": "json_schema",
+                    "name": "claim_payload",
+                    "strict": True,
+                    "schema": schema,
+                }
+            },
+        )
+        text = getattr(response, "output_text", "") or ""
+        if not text.strip():
+            raise ValueError("model returned no text")
+        payload = json.loads(text)
+        if not isinstance(payload, dict):
+            raise TypeError("model JSON must be an object")
+        return payload
+
+    def tool_turn(self, *, system: str, messages: list[dict], tools: list[dict]) -> list[dict]:
+        if len(messages) == 1:
+            self._assistant_outputs = []
+        response = self._respond(
+            instructions=system,
+            input=_openai_input(messages, self._assistant_outputs),
+            tools=[_openai_tool(tool) for tool in tools],
+        )
+        dumped = [_dump_item(item) for item in getattr(response, "output", ())]
+        self._assistant_outputs.append(dumped)
+        return _anthropic_blocks(dumped)
+
+    def _respond(self, **kwargs: Any) -> Any:
+        last_error: Exception | None = None
+        for attempt in range(1, self.attempts + 1):
+            try:
+                return self._client.responses.create(model=self.model, **kwargs)
+            except Exception as exc:
+                last_error = exc
+                status = getattr(exc, "status_code", None)
+                if attempt == self.attempts or status not in {408, 409, 429, 500, 529}:
+                    raise RuntimeError(f"{self.model} failed: {exc}") from exc
+        raise RuntimeError(f"{self.model} failed: {last_error}")
+
+
+def make_client(model: str) -> AnthropicClient | OpenAIClient:
+    if model.startswith("gpt-"):
+        return OpenAIClient(model)
+    return AnthropicClient(model)
+
+
+def _openai_tool(tool: dict) -> dict:
+    return {
+        "type": "function",
+        "name": tool["name"],
+        "description": tool.get("description", ""),
+        "parameters": tool["input_schema"],
+        "strict": True,
+    }
+
+
+def _openai_input(messages: list[dict], assistant_outputs: list[list[dict]]) -> list[dict]:
+    items: list[dict] = []
+    assistant_index = 0
+    for message in messages:
+        role = message.get("role")
+        content = message.get("content")
+        if role == "user" and isinstance(content, str):
+            items.append({"role": "user", "content": content})
+            continue
+        if role == "assistant":
+            if assistant_index >= len(assistant_outputs):
+                raise ValueError("missing OpenAI output for an assistant turn")
+            items.extend(assistant_outputs[assistant_index])
+            assistant_index += 1
+            continue
+        if role == "user" and isinstance(content, list):
+            for block in content:
+                if block.get("type") == "tool_result":
+                    items.append(
+                        {
+                            "type": "function_call_output",
+                            "call_id": block.get("tool_use_id"),
+                            "output": block.get("content", ""),
+                        }
+                    )
+            continue
+        raise ValueError("unsupported agent message")
+    return items
+
+
+def _dump_item(item: Any) -> dict:
+    if hasattr(item, "model_dump"):
+        payload = item.model_dump(exclude_none=True)
+        if isinstance(payload, dict):
+            return payload
+    if isinstance(item, dict):
+        return item
+    raise TypeError("OpenAI output item must be an object")
+
+
+def _anthropic_blocks(items: list[dict]) -> list[dict]:
+    blocks = []
+    for item in items:
+        kind = item.get("type")
+        if kind == "function_call":
+            arguments = item.get("arguments") or "{}"
+            payload = json.loads(arguments) if isinstance(arguments, str) else arguments
+            blocks.append(
+                {
+                    "type": "tool_use",
+                    "id": item.get("call_id") or item.get("id") or "",
+                    "name": item.get("name") or "",
+                    "input": payload if isinstance(payload, dict) else {},
+                }
+            )
+        elif kind == "message":
+            text = "".join(
+                part.get("text", "")
+                for part in item.get("content", [])
+                if isinstance(part, dict) and part.get("type") in {"output_text", "text"}
+            )
+            if text:
+                blocks.append({"type": "text", "text": text})
+    return blocks
 
 
 def _relabel(case: Case, payload: dict) -> Case:
@@ -446,6 +592,11 @@ def _unreadable(case: Case, message: str) -> Prediction:
     )
 
 
+def _uses_adaptive_thinking(model: str) -> bool:
+    """Haiku 4.5 rejects thinking controls. Later models need adaptive thinking."""
+    return "haiku-4-5" not in model.lower()
+
+
 def _block_dict(block: Any) -> dict:
     kind = getattr(block, "type", "")
     if kind == "text":
@@ -458,6 +609,14 @@ def _block_dict(block: Any) -> dict:
             "name": getattr(block, "name", ""),
             "input": payload if isinstance(payload, dict) else {},
         }
+    if kind == "thinking":
+        return {
+            "type": "thinking",
+            "thinking": getattr(block, "thinking", ""),
+            "signature": getattr(block, "signature", ""),
+        }
+    if kind == "redacted_thinking":
+        return {"type": "redacted_thinking", "data": getattr(block, "data", "")}
     return {"type": kind}
 
 

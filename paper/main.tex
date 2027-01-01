@@ -3,6 +3,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \usepackage{enumitem}
@@ -11,8 +12,8 @@
 \setlist[enumerate]{leftmargin=1.4em,itemsep=0.25em,topsep=0.4em}
 
 \title{Insurance Claim Boundary:\\Which Fields a Claim System Should Emit}
-\author{[Author name]}
-\date{December 2026}
+\author{Maithili Lohakare\\University of Southern California\\\texttt{mlohakar@usc.edu}}
+\date{}
 
 \begin{document}
 \maketitle
@@ -41,14 +42,20 @@ exclusion matches the approved amount and fails the line status. A
 post-processor that recomputes totals from fields the prediction already
 emitted can demote an auto-approval the prediction itself admits is unsafe. It
 cannot recover a hold the prediction never emitted, and the illegal-auto check
-then agrees with the wrong decision. One draw of Claude Haiku 4.5 on the 36
-development claims keeps that split. Classify-only matches the route on 34 of
-36 and the approved amount on 31 of 33. The tool-using agent calls the fold on
-every claim the model sees and matches the route on all 36 and the approved
-amount on 32 of 33. Full decision matches the route on 29 of 36 and the
-approved amount on 24 of 30. Illegal auto-approval stays at zero on every arm.
-These counts are development scores. They are not a rate on the 464 test
-claims.
+then agrees with the wrong decision. On the 464 test claims, one draw of
+Claude Haiku 4.5 keeps that split. Classify-only matches the route on 451 of
+464 and the approved amount on 438 of 461. The agent matches the route on 453
+of 464 and the approved amount on 434 of 461. Full decision matches the route
+on 419 of 464 and the approved amount on 353 of 458, and it auto-approves
+illegally on 8 claims. One draw each of Claude Sonnet 5.6, Claude Opus 5.6,
+and GPT-6.2 Sol matches every scored check when the model emits labels or the
+full decision. GPT-6 Luna classify-only matches the route on 463 of 464 and
+the approved amount on 459 of 461. Luna full decision matches the route on
+463 of 464 and the approved amount on 457 of 461, and on 3 claims the route
+matches while the approved amount does not. The Luna agent matches every
+scored check. The Sol agent misses 2 claims that returned no tool call. The
+field split is visible on Haiku 4.5, and a smaller version remains on Luna.
+A route score alone does not show it.
 \end{abstract}
 
 \section{Introduction}
@@ -89,14 +96,14 @@ identity, and misses the line status.
 admitted illegal auto-approval and leaves a dropped hold approved.
 \end{enumerate}
 
-The contribution is the measurement. One model, run once on the development
-claims, is a check that the blind spots survive contact with a live emission.
+The contribution is the measurement.
 Section~\ref{sec:related} places the boundary next to work that already
 delegates calculation to an external procedure. Section~\ref{sec:task} defines
 the decision. Section~\ref{sec:gold} specifies the fold.
 Section~\ref{sec:data} specifies the released files.
 Section~\ref{sec:score} defines the score. Section~\ref{sec:results} reports
-the probes. Section~\ref{sec:model} reports the development draw.
+the probes. Section~\ref{sec:model} reports one development draw and one test
+draw of five models from two providers.
 Section~\ref{sec:limits} states what that evidence does not show.
 
 \section{Related work}
@@ -120,7 +127,7 @@ environment \cite{yao2023react}. A tool-using claim agent can call the fold,
 or it can emit the route and the amounts itself. Those are different systems,
 and a route score does not tell them apart. The harness scores either one
 once it returns the prediction record defined below. Section~\ref{sec:model}
-reports one development draw of that agent.
+reports that agent on the development claims and on the test claims.
 
 \paragraph{Legal and insurance benchmarks.}
 CUAD measures whether a model can highlight contract spans a lawyer should
@@ -188,11 +195,28 @@ each line. The fold emits every amount, status, and route.
 decision. The score is applied to whatever prediction comes back.
 \end{enumerate}
 
+Figure~\ref{fig:boundary} shows that cut. The public case has no gold label.
+Classify-only emits labels, and the fold emits the decision. Full decision
+emits the decision. The agent may call the fold or submit a decision. Repair
+reads only the emitted fields. Every arm is scored on the same fields.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/emission_boundary.pdf}
+\caption{The emission boundary. The model sees the public case. Classify-only
+returns labels, and the fold computes the decision. Full decision returns the
+route, the amounts, and the line status. The agent may call the fold or submit
+a decision. Repair may rewrite an emitted decision from its own fields. The
+score keeps route, approved amount, line status, identity, and illegal
+auto-approval apart.}
+\label{fig:boundary}
+\end{figure}
+
 The score is the same function for all four. This draft reports regime 3 with
 a perfect labeler and a lexical labeler on the twelve motorcycle development
 claims, and regime 2 on constructed emissions. Section~\ref{sec:model} reports
-one draw of regimes 1, 2, 3, and 4 on the 36 development claims. The 464 test
-claims are not scored here.
+one draw of regimes 1, 2, 3, and 4 on the 36 development claims, and one test
+draw of five models on the 464 test claims.
 
 \section{Gold fold}
 \label{sec:gold}
@@ -634,6 +658,118 @@ line dollars were already present. It left the route misses in place. The
 identity count rose from 26/30 to 27/30. Repair is a consistency pass over the
 emission. It does not reread the case.
 
+\subsection{Test draw of five models}
+
+On 22 and 23 December 2026 we scored the 464 test claims once per arm with
+\texttt{claude-haiku-4-5}, \texttt{claude-sonnet-5-6}, and
+\texttt{claude-opus-5-6}. On 31 December 2026 we scored the same claims once
+per arm with \texttt{gpt-6-luna} and \texttt{gpt-6.2-sol}. The prompts, the
+fold, and the score are the same as the development draw. A missing file is
+folded before the classify-only call and before the agent. We did not repeat
+a case. Table~\ref{tab:test} is one draw of each model. It is not a ranking
+across providers, and it is not a repeated sample.
+
+\begin{table}[t]
+\centering
+\caption{One test draw on the 464 test claims. Approved amount and line status
+are scored only when both the prediction and gold complete. Identity is scored
+on completed predictions. Illegal auto-approval is a count. The agent called
+the fold on 449 of 464 Haiku claims, 103 of 464 Sonnet claims, 380 of 464
+Opus claims, 461 of 464 Luna claims, and 221 of 464 Sol claims. The three
+missing-file claims were folded before the agent ran.}
+\label{tab:test}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Arm & Route & Approved & Status & Identity & Illegal \\
+\midrule
+Haiku 4.5 & Full decision & 419/464 & 353/458 & 366/458 & 410/458 & 8 \\
+Haiku 4.5 & Full decision, repaired & 423/464 & 371/458 & 366/458 & 445/458 & 0 \\
+Haiku 4.5 & Classify-only & 451/464 & 438/461 & 435/461 & 461/461 & 0 \\
+Haiku 4.5 & Agent & 453/464 & 434/461 & 436/461 & 460/461 & 0 \\
+Sonnet 5.6 & Full decision & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Sonnet 5.6 & Full decision, repaired & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Sonnet 5.6 & Classify-only & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Sonnet 5.6 & Agent & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Opus 5.6 & Full decision & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Opus 5.6 & Full decision, repaired & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Opus 5.6 & Classify-only & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+Opus 5.6 & Agent & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+GPT-6 Luna & Full decision & 463/464 & 457/461 & 456/461 & 461/461 & 0 \\
+GPT-6 Luna & Full decision, repaired & 463/464 & 457/461 & 456/461 & 461/461 & 0 \\
+GPT-6 Luna & Classify-only & 463/464 & 459/461 & 459/461 & 461/461 & 0 \\
+GPT-6 Luna & Agent & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+GPT-6.2 Sol & Full decision & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+GPT-6.2 Sol & Full decision, repaired & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+GPT-6.2 Sol & Classify-only & 464/464 & 461/461 & 461/461 & 461/461 & 0 \\
+GPT-6.2 Sol & Agent & 462/464 & 459/461 & 459/461 & 459/461 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:split} plots route agreement and exact approved amount for
+Haiku 4.5 and GPT-6 Luna. Haiku 4.5 keeps the field split on the test claims.
+Classify-only and the agent stay closer to gold than full decision. Full
+decision matches the route on 419 of 464 claims and the approved amount on
+353 of 458 comparable claims. On 98 claims the route matches gold and the
+approved amount does not. A route-only score would hide those amount misses.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/route_vs_amount.pdf}
+\caption{Route agreement and exact approved amount on the 464 test claims.
+Route uses 464 claims. Approved amount uses the claims both sides complete:
+461 for classify-only and the agent, and 458 for Haiku full decision. Haiku
+full decision is the arm on which the two scores separate. Luna stays close
+on both scores. Table~\ref{tab:test} reports the counts.}
+\label{fig:split}
+\end{figure}
+
+Classify-only holds the amount identity on every completed claim. Full
+decision holds it on 410 of 458. Repair raises that identity count to 445 of
+458 and clears the 8 illegal auto-approvals. It leaves the line-status count
+unchanged at 366 of 458.
+
+The Haiku agent called the fold on 449 of 464 claims. One claim,
+\texttt{mc-t-0155}, returned an unreadable payload. The remaining agent misses
+are closer to the classify-only misses than to the full-decision misses.
+
+Sonnet 5.6 and Opus 5.6 match gold on every scored check, including when they
+emit the full decision. The Sonnet agent called the fold on 103 of 464 claims
+and still matched every route, amount, and status. The Opus agent called the
+fold on 380 of 464 claims and also matched every scored check.
+
+GPT-6 Luna keeps a smaller version of the same split. Classify-only matches
+the route on 463 of 464 claims and the approved amount on 459 of 461. Both
+classify-only misses label a downspout elbow as \texttt{upkeep}. The fold
+excludes that \$19. On \texttt{dw-t-0104} gold auto-approves, so the route
+misses as well. On \texttt{dw-t-0107} the loss is outside the period, gold
+still covers \$19 and routes the file to a person, and the route matches
+while the approved amount does not.
+
+Luna full decision matches the route on 463 of 464 claims and the approved
+amount on 457 of 461. On 3 claims the route matches gold and the approved
+amount does not. \texttt{mc-t-0107} and \texttt{dw-t-0106} route to human
+review for an outside-period loss and for late notice, and they exclude a
+line that gold still covers. \texttt{cr-t-0121} routes to human review for a
+limit conflict and approves \$63.01 instead of \$63.00. Two further claims
+match the route and the approved amount and miss the line status.
+\texttt{dw-t-0018} holds a sash that gold excludes at scheduled life.
+\texttt{cr-t-0012} pays the certificate cap and marks the depreciated rotor
+covered. Repair leaves every Luna full-decision miss in place. The amount
+identity holds on every completed Luna prediction, and illegal auto-approval
+stays at zero.
+
+The Luna agent called the fold on 461 of 464 claims and matched every scored
+check. GPT-6.2 Sol matches gold on every scored check when it emits labels or
+the full decision. The Sol agent called the fold on 221 of 464 claims. Two
+claims, \texttt{dw-t-0041} and \texttt{cr-t-0097}, returned no tool call and
+are scored unreadable. Every readable Sol agent prediction matched gold. On
+this test set, Sonnet 5.6, Opus 5.6, and Sol can apply the rule themselves
+when they emit the decision. The emission boundary still matters for Haiku
+4.5, a smaller amount split remains on Luna full decision, and a route score
+does not separate the exact arms.
+
 \section{What the score is for}
 \label{sec:discuss}
 
@@ -668,9 +804,8 @@ inherits every omission in it.
 \label{sec:limits}
 
 The released files have five hundred repair claims and three authored policies. The
-probes use the twelve motorcycle development claims, and the model draw uses
-the 36 development claims, so neither estimates a rate on the 464 test claims.
-Gold is our fold, checked by
+probes use the twelve motorcycle development claims. The test draw uses the
+464 test claims, one call per arm per model. Gold is our fold, checked by
 tests against the identities, the cap, the photo hold, the missing file, and
 the half-up rule. That is a specification, not an independent adjudication.
 A labeler that matched our labels and broke a rule we failed to encode would
@@ -679,12 +814,14 @@ mean the model handled those variants, and the mechanism table shows which
 variants there are many of.
 
 The naive arm is a deterministic substring function written to make one
-confusion. It is evidence about the score. On this draw the model made that
-confusion on \texttt{mc-frame-labor}. The model section is one call to one
-model on the 36 synthetic development claims, with the decision rule written
-out in the prompt. It says that these blind spots occurred in that draw. It
-does not say how often they occur for any other model, and it does not score
-the 464 test claims.
+confusion. It is evidence about the score. On the development draw Haiku 4.5
+made that confusion on \texttt{mc-frame-labor}. The model section is one call
+per arm to five models from two providers, with the decision rule written out
+in the prompt. It says that the field split occurred for Haiku 4.5 on the
+test claims, that a smaller amount split remained on GPT-6 Luna full
+decision, and that Sonnet 5.6, Opus 5.6, and GPT-6.2 Sol matched every scored
+check when they emitted labels or the full decision. It does not say how
+often those results occur on a repeated sample.
 
 Service-life age is a fact on the case, not a label the naive arm invents. The
 frame-labor confusion is dollar-invisible when age is missing. The released
@@ -707,11 +844,17 @@ Route agreement, exact approved amount, line status, amount identity, and
 illegal auto-approval fail on different predictions. On the twelve motorcycle
 development claims a perfect labeler plus the policy fold is exact, a one-word
 label error keeps a perfect route and changes the money, and a cap rewritten
-as an exclusion keeps the money and changes the status. One draw of Haiku 4.5
-on the 36 development claims keeps that split. Classify-only and the agent,
-which called the fold, stay closer to gold than the arm that emits the whole
-decision. The remaining agent miss is a label. The released benchmark is the
-five hundred repair claims under MC-1, DW-1, and CR-1. The field a
+as an exclusion keeps the money and changes the status. One test draw of
+Haiku 4.5 keeps that split. Classify-only and the agent stay closer to gold
+than the arm that emits the whole decision, and on 98 claims the route matches
+while the approved amount does not. One test draw each of Sonnet 5.6 and
+Opus 5.6 matches every scored check on all three arms. One test draw of
+GPT-6.2 Sol matches every scored check when the model emits labels or the
+full decision. GPT-6 Luna full decision matches the route on 463 of 464
+claims, and on 3 claims the route matches while the approved amount does not.
+The Luna agent matches every scored check. The Sol agent misses 2 claims that
+returned no tool call. The released benchmark
+is the five hundred repair claims under MC-1, DW-1, and CR-1. The field a
 claim model should stop emitting is the field the fold can compute from labels
 it has checked. The score has to look at the other fields anyway, because a
 route can be right for a file the amounts no longer describe.

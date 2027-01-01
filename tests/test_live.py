@@ -3,7 +3,20 @@ from dataclasses import replace
 
 from claim_boundary.cases import benchmark_cases
 from claim_boundary.gold import adjudicate
-from claim_boundary.live import case_view, classify_only, full_decision, run_case, user_prompt
+from claim_boundary.live import (
+    AnthropicClient,
+    OpenAIClient,
+    _anthropic_blocks,
+    _block_dict,
+    _openai_input,
+    _openai_tool,
+    case_view,
+    classify_only,
+    full_decision,
+    make_client,
+    run_case,
+    user_prompt,
+)
 from claim_boundary.score import score_case
 
 
@@ -116,6 +129,69 @@ def test_repaired_full_decision_demotes_an_admitted_hold():
     assert repaired.arm == "full_decision_repaired"
     assert repaired.prediction.route == "partial_approve_with_hold"
     assert repaired.prediction.approved_cents == gold.approved_cents
+
+
+def test_model_name_selects_the_client(monkeypatch):
+    monkeypatch.setattr("claim_boundary.live.OpenAIClient", lambda model: ("openai", model))
+    monkeypatch.setattr("claim_boundary.live.AnthropicClient", lambda model: ("anthropic", model))
+    assert make_client("gpt-6-luna") == ("openai", "gpt-6-luna")
+    assert make_client("claude-haiku-4-5") == ("anthropic", "claude-haiku-4-5")
+
+
+def test_openai_tool_turns_round_trip_through_anthropic_blocks():
+    tool = _openai_tool(
+        {
+            "name": "apply_fold",
+            "description": "Compute the certificate decision from category and component labels.",
+            "input_schema": {"type": "object", "additionalProperties": False, "required": ["lines"], "properties": {"lines": {"type": "array"}}},
+        }
+    )
+    assert tool["type"] == "function"
+    assert tool["strict"] is True
+    blocks = _anthropic_blocks(
+        [
+            {"type": "reasoning", "id": "rs_1"},
+            {
+                "type": "function_call",
+                "call_id": "call_1",
+                "name": "apply_fold",
+                "arguments": '{"lines":[{"index":0,"category":"parts","component":"tire"}]}',
+            },
+        ]
+    )
+    assert blocks == [
+        {
+            "type": "tool_use",
+            "id": "call_1",
+            "name": "apply_fold",
+            "input": {"lines": [{"index": 0, "category": "parts", "component": "tire"}]},
+        }
+    ]
+    replayed = _openai_input(
+        [
+            {"role": "user", "content": "case"},
+            {"role": "assistant", "content": blocks},
+            {"role": "user", "content": [{"type": "tool_result", "tool_use_id": "call_1", "content": "{}"}]},
+        ],
+        [[{"type": "reasoning", "id": "rs_1"}, {"type": "function_call", "call_id": "call_1", "name": "apply_fold", "arguments": "{}"}]],
+    )
+    assert replayed[0] == {"role": "user", "content": "case"}
+    assert replayed[1]["type"] == "reasoning"
+    assert replayed[2]["type"] == "function_call"
+    assert replayed[3] == {"type": "function_call_output", "call_id": "call_1", "output": "{}"}
+
+
+def test_thinking_blocks_are_kept_for_the_next_agent_turn():
+    class Block:
+        type = "thinking"
+        thinking = "label the line"
+        signature = "sig"
+
+    assert _block_dict(Block()) == {
+        "type": "thinking",
+        "thinking": "label the line",
+        "signature": "sig",
+    }
 
 
 def test_null_amounts_on_a_completed_auto_approval_are_a_score_not_a_crash():

@@ -113,10 +113,10 @@ def _dataset(out_dir: Path) -> int:
 def _agent(model: str, out_dir: Path, dataset_dir: Path, split: str | None) -> int:
     from .agent import run_agent
     from .dataset import cases_from_dataset
-    from .live import AnthropicClient
+    from .live import make_client
 
     try:
-        client = AnthropicClient(model)
+        client = make_client(model)
     except RuntimeError as exc:
         print(exc, file=sys.stderr)
         return 2
@@ -189,10 +189,10 @@ def _agent_tally(rows: list) -> str:
 
 def _live(model: str, out_dir: Path, dataset_dir: Path | None, split: str | None) -> int:
     from .dataset import cases_from_dataset
-    from .live import AnthropicClient, report, run_case
+    from .live import make_client, report, run_case
 
     try:
-        client = AnthropicClient(model)
+        client = make_client(model)
     except RuntimeError as exc:
         print(exc, file=sys.stderr)
         return 2
