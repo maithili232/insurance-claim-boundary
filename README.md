@@ -4,6 +4,8 @@ A synthetic benchmark for a short research question: on a document-grounded insu
 
 The policies are fictional repair certificates: a motorcycle workshop certificate (MC-1), a dwelling certificate (DW-1), and a car-repair certificate (CR-1). Gold amounts are computed by code. The released files hold 500 repair claims: 167 motorcycle, 167 dwelling, and 166 car repair.
 
+The paper PDF is [paper/main.pdf](paper/main.pdf). The source is [paper/main.tex](paper/main.tex).
+
 ## What runs today
 
 No model key is required.
@@ -92,7 +94,7 @@ Each row has an `input` with no category or component, plus `classify_gold` and 
 
 ## License
 
-The code, the paper in `paper/main.tex`, and the dataset are under the MIT License. See [LICENSE](LICENSE).
+The code, the paper in `paper/main.tex` and `paper/main.pdf`, and the dataset are under the MIT License. See [LICENSE](LICENSE).
 
 ## Score
 
